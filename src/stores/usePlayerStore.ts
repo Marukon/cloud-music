@@ -81,7 +81,7 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
           getMusicLyrics({ id: Number(id) }).then(
             (result) => result.data?.lyric ?? "",
           ),
-        song.url ||
+          // 每次重新获取url
           getMusicUrl({ id: Number(id), quality: get().quality }).then(
             (result) => result.data?.url ?? "",
           ),

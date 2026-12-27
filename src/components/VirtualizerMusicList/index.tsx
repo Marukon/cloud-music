@@ -17,12 +17,17 @@ import {
 } from "lucide-react";
 import { Empty } from "../Empty";
 import { PlayingIcon } from "../PlayingIcon";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef } from "react";
 
 const SONG_ROW_HEIGHT = 32;
 const SONG_ROW_GAP = 8;
 
+export type VirtualizerMusicListRef = {
+  scrollToIndex: (index: number) => void;
+} | null;
+
 type VirtualizerMusicListProps = {
+  ref?: React.RefObject<VirtualizerMusicListRef>;
   songs: Song[];
   playlistKey?: PlayListKeyType;
   onPlaySong: (song: Song) => void;
@@ -32,6 +37,7 @@ type VirtualizerMusicListProps = {
 };
 
 export function VirtualizerMusicList({
+  ref,
   songs,
   playlistKey = PLAY_LIST_KEY.DEFAULT,
   onPlaySong,
@@ -78,7 +84,8 @@ export function VirtualizerMusicList({
     if (activeSongIndex >= 0) {
       virtualizer.scrollToIndex(activeSongIndex, {
         align: "auto",
-        behavior: "smooth",
+        // smooth 带动画效果
+        behavior: "instant",
       });
     }
   }, [activeSongIndex, playSongId, virtualizer]);
@@ -93,6 +100,15 @@ export function VirtualizerMusicList({
       await downloadLyricsById({ id, name, artist });
     },
   );
+
+  useImperativeHandle(ref, () => ({
+    scrollToIndex: (index: number) => {
+      virtualizer.scrollToIndex(index, {
+        align: "auto",
+        behavior: "instant",
+      });
+    },
+  }));
 
   return (
     <div ref={scrollRef} className="min-h-0 min-w-0 flex-1 overflow-y-auto">

@@ -35,25 +35,24 @@ export class LyricsController {
         positionOffset: 0,
       },
     });
-
     // 根据当前音频状态启动
-    if (!this.audio.paused) {
-      this.instance.start();
+    if (!this.audio.paused && this.instance) {
+      this.instance?.start?.();
     }
   }
 
   play() {
-    this.instance?.start();
+    this.instance?.start?.();
   }
 
   pause() {
-    this.instance?.pause();
+    this.instance?.pause?.();
   }
 
   clear() {
-    this.instance?.pause();
+    this.instance?.pause?.();
     this.instance = null;
-    this.container.replaceChildren();
+    this.container?.replaceChildren?.();
   }
 
   destroy() {

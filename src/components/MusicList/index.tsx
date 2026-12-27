@@ -2,7 +2,11 @@ import { usePlayerStore } from "@/stores/usePlayerStore";
 import type { Song } from "amplitudejs";
 import { ListMusic, ListPlus } from "lucide-react";
 import { Loading } from "../Loading";
-import { VirtualizerMusicList } from "../VirtualizerMusicList";
+import {
+  VirtualizerMusicList,
+  type VirtualizerMusicListRef,
+} from "../VirtualizerMusicList";
+import { useEffect, useRef } from "react";
 
 type MusicListProps = {
   musicList?: Song[];
@@ -14,6 +18,12 @@ type MusicListProps = {
 export function MusicList(props: MusicListProps) {
   const { musicList = [], loading, onPlayMusic, onAddAllToPlaylist } = props;
   const addNextSong = usePlayerStore((state) => state.addNextSong);
+
+  const virtualizerRef = useRef<VirtualizerMusicListRef>(null);
+
+  useEffect(() => {
+    virtualizerRef?.current?.scrollToIndex(0)
+  }, [musicList])
 
   return (
     <div className="flex flex-col h-full">
@@ -40,6 +50,7 @@ export function MusicList(props: MusicListProps) {
       </div>
 
       <VirtualizerMusicList
+        ref={virtualizerRef}
         songs={musicList}
         onPlaySong={onPlayMusic}
         emptyTitle={loading ? undefined : "搜索框输入关键词或点击分类获取歌曲"}

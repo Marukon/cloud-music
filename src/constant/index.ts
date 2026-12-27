@@ -69,7 +69,7 @@ export const PLAY_LIST_ITEMS = [
   },
   {
     key: PLAY_LIST_KEY.FAVORITE,
-    label: "收藏的音乐",
+    label: "收藏列表",
   },
   
 ];
