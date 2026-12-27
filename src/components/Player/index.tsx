@@ -33,7 +33,6 @@ import type { Song } from "amplitudejs";
 import { cn } from "@/utils/cn";
 import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { useShallow } from "zustand/react/shallow";
-import { getThemeColor } from "@/utils/themeColor";
 export type PlayerRef = {
   onAddDefaultPlaylist: (musicList: Song[]) => void;
 };
