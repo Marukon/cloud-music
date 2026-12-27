@@ -95,6 +95,7 @@ export function Home() {
               <MusicLogo
                 size={32}
                 playing={isPlaying}
+                fillColor="var(--app-theme-color)"
                 backgroundColor="transparent"
               />
             </span>

@@ -83,7 +83,7 @@
 }
 
 .toast-success {
-  color: #03dd6c;
+  color: var(--app-theme-color);
 }
 
 .toast-error {

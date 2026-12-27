@@ -2,7 +2,7 @@ import { searchMusic } from "@/apis/music";
 import { useQuery } from "@tanstack/react-query";
 import type { Song } from "amplitudejs";
 import { Search } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type SearchMusicProps = {
   onSearchComplete: (musics: Song[]) => void;
@@ -13,44 +13,59 @@ type SearchMusicProps = {
 export function SearchMusic(props: SearchMusicProps) {
   const { keyword, onSearchComplete, onSearchStart } = props;
   const [searchWord, setSearchWord] = useState("");
-
-  useQuery({
-    queryKey: ["searchMusic", keyword],
+  const inputRef = useRef<HTMLInputElement>(null);
+  const { data, isFetching } = useQuery({
+    queryKey: ["searchMusic", searchWord],
     queryFn: async () => {
-      onSearchStart?.();
-      const { data } = await searchMusic({ word: keyword });
+      const { data } = await searchMusic({ word: searchWord });
       const { songs } = data ?? {};
-      onSearchComplete?.(songs as Song[]);
       return songs as Song[];
     },
-    enabled: !!keyword,
-    staleTime: 0,
-    gcTime: 0,
-    refetchOnMount: "always",
+    enabled: !!searchWord,
+    staleTime: 1000 * 60 * 60, // 60 分钟,
   });
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if(!searchWord){
-      return
+    const inputValue = inputRef.current?.value;
+    if (!inputValue) {
+      return;
     }
-    onSearchStart?.();
-    const { data } = await searchMusic({ word: searchWord });
-    const { songs } = data ?? {};
-    onSearchComplete?.(songs as Song[]);
+    setSearchWord(inputValue);
   };
+
+  useEffect(() => {
+    if (data) {
+      onSearchComplete?.(data as Song[]);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (isFetching) {
+      onSearchStart?.();
+    }
+  }, [isFetching]);
+
+  useEffect(() => {
+    if (keyword) {
+      setSearchWord(keyword);
+    }
+  }, [keyword]);
+
   return (
-    <form className="search-container flex items-center flex-1" onSubmit={handleSearch}>
+    <form
+      className="search-container flex items-center flex-1"
+      onSubmit={handleSearch}
+    >
       <input
-          type="text"
-          className="search-input flex-1"
-          placeholder="搜索音乐、歌手、专辑..."
-          value={searchWord}
-          onChange={(e) => setSearchWord(e.target.value)}
-        />
-        <button className="search-btn flex shrink-0" type="submit">
-          <Search size={16} />
-        </button>
+        type="text"
+        className="search-input flex-1"
+        ref={inputRef}
+        placeholder="搜索音乐、歌手、专辑..."
+      />
+      <button className="search-btn flex shrink-0" type="submit">
+        <Search size={16} />
+      </button>
     </form>
   );
 }

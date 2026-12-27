@@ -97,8 +97,8 @@ export function MoreMenu({
                     outline-none transition-colors`,
                     item.danger ? "text-red-400 data-[highlighted]:bg-white/10" : "text-white/70",
                     item.disabled && "cursor-not-allowed! opacity-40 ",
-                    !item.danger && !item.disabled && `data-[highlighted]:bg-white/10 data-[highlighted]:text-[#03dd6c]`,
-                    item.active ? "bg-white/10 text-[#03dd6c]" : "",
+                    !item.danger && !item.disabled && `data-[highlighted]:bg-white/10 data-[highlighted]:text-[var(--app-theme-color)]`,
+                    item.active ? "bg-white/10 text-[var(--app-theme-color)]" : "",
                   )}
                 >
                   {item.icon && (

@@ -79,23 +79,23 @@ export function PlayList() {
                   {key === PLAY_LIST_KEY.FAVORITE && (
                     <Heart
                       size={16}
-                      className={cn(isActive ? "text-[#03dd6c]" : "")}
+                      className={cn(isActive ? "text-[var(--app-theme-color)]" : "")}
                     />
                   )}
                   {key === PLAY_LIST_KEY.HISTORY && (
                     <Clock
                       size={16}
-                      className={cn(isActive ? "text-[#03dd6c]" : "")}
+                      className={cn(isActive ? "text-[var(--app-theme-color)]" : "")}
                     />
                   )}
                   {key === PLAY_LIST_KEY.DEFAULT && (
                     <ListMusic
                       size={16}
-                      className={cn(isActive ? "text-[#03dd6c]" : "")}
+                      className={cn(isActive ? "text-[var(--app-theme-color)]" : "")}
                     />
                   )}
                 </span>
-                <span className={cn(isActive ? "text-[#03dd6c]" : "")}>
+                <span className={cn(isActive ? "text-[var(--app-theme-color)]" : "")}>
                   {label}
                 </span>
               </div>

@@ -33,6 +33,7 @@ import type { Song } from "amplitudejs";
 import { cn } from "@/utils/cn";
 import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { useShallow } from "zustand/react/shallow";
+import { getThemeColor } from "@/utils/themeColor";
 export type PlayerRef = {
   onAddDefaultPlaylist: (musicList: Song[]) => void;
 };
@@ -225,7 +226,7 @@ export function Player() {
             </button>
           </div>
           <div className="flex items-center justify-between flex-1 w-full">
-            <div className="volume-container relative  p-1 hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c]">
+            <div className="volume-container relative  p-1 hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)]">
               <span className="cursor-pointer">
                 {volume > 0 && volume < 80 && <Volume1 size={14} />}
                 {volume >= 80 && <Volume2 size={14} />}
@@ -268,7 +269,7 @@ export function Player() {
               }}
             >
               <span
-                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c]"
+                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)]"
                 title="播放模式"
               >
                 {playMode === PLAY_MODE.shuffle && <Shuffle size={14} />}
@@ -278,14 +279,14 @@ export function Player() {
             </MoreMenu>
 
             <div
-              className="cursor-pointer  p-1  hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c]"
+              className="cursor-pointer  p-1  hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)]"
               onClick={handleDownloadMusic}
               title="下载歌曲"
             >
               <Download  size={14} />
             </div>
             <div
-              className="cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c] text-sm"
+              className="cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)] text-sm"
               onClick={handleDownloadLyrics}
               title="下载歌词"
             >
@@ -301,7 +302,7 @@ export function Player() {
               }}
             >
               <span
-                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c] text-[12px] whitespace-nowrap"
+                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)] text-[12px] whitespace-nowrap"
                 title="音质设置"
               >
                 {qualityLabel}
@@ -311,13 +312,13 @@ export function Player() {
 
             <div
               className={cn(
-                `cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c] text-sm`,
-                isFavorite ? "text-[#03dd6c]" : "",
+                `cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)] text-sm`,
+                isFavorite ? "text-[var(--app-theme-color)]" : "",
               )}
               onClick={handleAddToFavorite}
               title={isFavorite ? "取消收藏" : "添加到收藏"}
             >
-              <Heart size={14} fill={isFavorite ? "#03dd6c" : "transparent"} />
+              <Heart size={14} fill={isFavorite ? "var(--app-theme-color)" : "transparent"} />
             </div>
           </div>
         </div>

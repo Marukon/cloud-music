@@ -81,7 +81,7 @@ body {
   align-items: center;
   font-size: 18px;
   font-weight: bold;
-  color: #03dd6c;
+  color: var(--app-theme-color);
 }
 
 .search-container {
@@ -96,7 +96,7 @@ body {
 
 
 .search-container:focus-within {
-  border: 1px solid rgb(3 221 108 / 75%);
+  border: 1px solid var(--app-theme-color);
 }
 
 
@@ -182,7 +182,7 @@ body {
 
 .playlist-btn {
   padding: 12px 20px;
-  background: #03dd6c;
+  background: var(--app-theme-color);
   border: none;
   border-radius: 8px;
   color: #A99AA1;
@@ -289,13 +289,13 @@ body {
 
 /* 已完成进度 */
 .custom-progress::-webkit-progress-value {
-  background: #03dd6c;
+  background: var(--app-theme-color);
   border-radius: 10px;
 }
 
 /* Firefox 背景 */
 .custom-progress::-moz-progress-bar {
-  background: #03dd6c;
+  background: var(--app-theme-color);
   border-radius: 10px;
 }
 
@@ -428,7 +428,7 @@ body {
   width: 4px;
   border-radius: 999px;
   background: linear-gradient(to top,
-      #03dd6c var(--progress),
+      var(--app-theme-color) var(--progress),
       #525252 var(--progress));
 }
 
@@ -439,12 +439,12 @@ body {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #03dd6c;
+  background: var(--app-theme-color);
   cursor: pointer;
   margin-left: -4px;
 }
 
-.foot-tabs{
+.foot-tabs {
   display: none;
 }
 
@@ -461,7 +461,6 @@ body {
     // height: calc(100% - 100px);
     overflow-x: hidden;
     gap: 0px
-
   }
 
   .content-section,
@@ -475,7 +474,8 @@ body {
     display: none;
     min-width: auto;
   }
-  .playlist-section{
+
+  .playlist-section {
     padding-bottom: 50px;
   }
 
@@ -487,24 +487,30 @@ body {
       white-space: nowrap;
     }
   }
-  .foot-tabs{
+
+  .foot-tabs {
     display: block;
     box-shadow: 0 23px 21px 13px #000;
   }
-  .player-list-container{
+
+  .player-list-container {
     font-size: 12px;
   }
+
   // .music-list-title{
   //   display: none;
   // }
-  .search-input,.search-btn{
+  .search-input,
+  .search-btn {
     padding: 6px 10px;
   }
-  .search-container{
+
+  .search-container {
     font-size: 12px;
     max-width: 240px;
   }
-  .volume-container{
+
+  .volume-container {
     display: none;
   }
 }

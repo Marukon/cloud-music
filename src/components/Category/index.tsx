@@ -93,7 +93,7 @@ export function Category(props: CategoryProps) {
                 src={url}
                 alt={singername}
               />
-              <span className="text-center line-clamp-2 group-hover/song-item:text-[#03dd6c]">
+              <span className="text-center line-clamp-2 group-hover/song-item:text-[var(--app-theme-color)]">
                 {singername}
               </span>
             </div>

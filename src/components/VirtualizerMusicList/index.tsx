@@ -148,8 +148,8 @@ export function VirtualizerMusicList({
                 icon: (
                   <Heart
                     size={15}
-                    fill={isFavorite ? "#03dd6c" : "transparent"}
-                    className={isFavorite ? "text-[#03dd6c]" : undefined}
+                    fill={isFavorite ? "var(--app-theme-color)" : "transparent"}
+                    className={isFavorite ? "text-[var(--app-theme-color)]" : undefined}
                   />
                 ),
                 onClick: () => toggleFavoriteSong(song),
@@ -206,7 +206,7 @@ export function VirtualizerMusicList({
                   placement="bottom-end"
                   items={customizeMenuItems?.(song, menuItems) ?? menuItems}
                 >
-                  <span className="shrink-0 px-1! py-0.5! rounded-[4px] cursor-pointer w-[20px] h-[20px] hover:bg-[#FFF]/10 hover:text-[#03dd6c]">
+                  <span className="shrink-0 px-1! py-0.5! rounded-[4px] cursor-pointer w-[20px] h-[20px] hover:bg-[#FFF]/10 hover:text-[var(--app-theme-color)]">
                     <Ellipsis fill="#A99AA1" size={14} strokeWidth={2} />
                   </span>
                 </MoreMenu>

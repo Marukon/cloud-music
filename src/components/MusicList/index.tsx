@@ -41,7 +41,7 @@ export function MusicList(props: MusicListProps) {
         )}
         {musicList.length > 0 && (
           <span
-            className="text-[#03dd6c] cursor-pointer text-[12px] hover:text-[#03dd6c]/80 hover:underline"
+            className="text-[var(--app-theme-color)] cursor-pointer text-[12px] hover:text-[var(--app-theme-color)]/80 hover:underline"
             onClick={() => onAddAllToPlaylist(musicList)}
           >
             加入播放列表

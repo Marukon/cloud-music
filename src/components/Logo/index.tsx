@@ -3,16 +3,16 @@ import "./style.css";
 
 interface MusicLogoProps {
   size?: number;
-  backgroundColor?: string;
-  fillColor?: string;
+  backgroundColor: string;
+  fillColor: string;
   playing?: boolean;
   className?: string;
 }
 
 export function MusicLogo({
   size = 48,
-  backgroundColor = "#171827",
-  fillColor = "#03dd6c",
+  backgroundColor,
+  fillColor,
   playing = true,
   className,
 }: MusicLogoProps) {
