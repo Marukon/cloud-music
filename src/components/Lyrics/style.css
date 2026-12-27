@@ -23,7 +23,7 @@
   color: #A99AA1;
 }
 .lyrics-container .lyric.active {
-  color: #03dd6c!important;
+  color: var(--app-theme-color)!important;
   font-size: 12px;
   font-weight: 500;
 }

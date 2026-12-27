@@ -27,7 +27,7 @@ export function PlayerTabIcon({ active }: { active: boolean }) {
       <MusicLogo
         size={40}
         playing={isPlaying}
-        fillColor={active ? "#03dd6c" : "#FFF"}
+        fillColor={active ? "var(--app-theme-color)" : "#FFF"}
         backgroundColor="transparent"
       />
     </span>

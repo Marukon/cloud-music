@@ -67,13 +67,13 @@ export function BottomTab({
                 strokeWidth={2}
                 className={cn(
                   "transition-colors duration-200",
-                  active ? "text-[#03dd6c]" : "text-[#FFF]",
+                  active ? "text-[var(--app-theme-color)]" : "text-[#FFF]",
                 )}
               />
               <span
                 className={cn(
                   "text-xs transition-colors duration-200",
-                  active ? "font-semibold text-[#03dd6c]" : "text-[#FFF]",
+                  active ? "font-semibold text-[var(--app-theme-color)]" : "text-[#FFF]",
                 )}
               >
                 {label}

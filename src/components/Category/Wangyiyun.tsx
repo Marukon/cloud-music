@@ -2,40 +2,47 @@ import { getPlaylist } from "@/apis/music";
 import { gequbao_wangyiyun } from "@/mock/gequbao";
 import { useQuery } from "@tanstack/react-query";
 import type { Song } from "amplitudejs";
+import { useEffect, useState } from "react";
 
 type CategoryWangyiyunProps = {
   onSearchComplete: (list: Song[]) => void;
   onSearchStart: () => void;
 };
 
-
 const initialId = gequbao_wangyiyun[0]?.id;
 
 export function CategoryWangyiyun(props: CategoryWangyiyunProps) {
   const { onSearchComplete, onSearchStart } = props;
-
-  useQuery({
-    queryKey: ["gequbao_wangyiyun_init_data"],
+  const [listId, setListId] = useState(initialId);
+  const { data, isFetching } = useQuery({
+    queryKey: ["gequbao_wangyiyun_init_data" + listId],
     queryFn: async () => {
-      onSearchStart?.();
-      const { data } = await getPlaylist({ id: initialId as number });
+      const { data } = await getPlaylist({ id: listId as number });
       const { tracks = [] } = data ?? {};
-      onSearchComplete?.(tracks as Song[]);
-      return data;
+      return tracks as Song[];
     },
-    enabled: !!initialId,
-    staleTime: 0,
-    gcTime: 0,
-    refetchOnMount: "always",
+    enabled: !!listId,
+    staleTime: 1000 * 60 * 60, // 60 分钟,
+    // refetchOnMount: "always",
   });
 
   const handleSearch = async (item: { id: number; name: string }) => {
     const { id } = item;
-    onSearchStart?.();
-    const { data } = await getPlaylist({ id });
-    const { tracks = [] } = data ?? {};
-    onSearchComplete?.(tracks as Song[]);
+    setListId(id);
   };
+
+  useEffect(() => {
+    if (data) {
+      onSearchComplete?.(data as Song[]);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (isFetching) {
+      onSearchStart?.();
+    }
+  }, [isFetching]);
+
   return (
     <div className="flex gap-2 flex-wrap">
       <span className="flex shrink-0 py-0.5">网易云榜: </span>

@@ -68,6 +68,9 @@ export function Home() {
   };
 
   const handleLogoClick = () => {
+    toast.success({
+      description: `欢迎光临云音乐~`,
+    });
     window.open("https://github.com/kian-ruan/cloud-music", "_blank");
   };
 
@@ -92,6 +95,7 @@ export function Home() {
               <MusicLogo
                 size={32}
                 playing={isPlaying}
+                fillColor="var(--app-theme-color)"
                 backgroundColor="transparent"
               />
             </span>
@@ -104,7 +108,7 @@ export function Home() {
           />
         </div>
       )}
-      <div className="flex gap-4 h-[calc(100%-50px)] content-container  w-full">
+      <div className="flex gap-4 h-[calc(100%-48px)] content-container  w-full">
         <div
           className={cn(
             "content-section w-[330px] shrink-0",
