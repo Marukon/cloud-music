@@ -9,18 +9,33 @@ import { toast } from "@/utils/toast";
 import { MusicLogo } from "@/components/Logo";
 import { useShallow } from "zustand/react/shallow";
 import "./style.less";
+import { BottomTab } from "@/components/ButtonTab";
+import { cn } from "@/utils/cn";
+import { TAB_KEY, useBottomTabsStore, type TabKeys } from "@/stores/useBottomTabsStore";
 
 export function Home() {
   const [categoryName, setCategoryName] = useState<string>("");
   const [musicList, setMusicList] = useState<Song[]>([]);
   const [loading, setLoading] = useState(false);
-  const { addSongs, playSong, isPlaying } = usePlayerStore(useShallow((state) => {
-    return {
-      addSongs: state.addSongs,
-      playSong: state.playSong,
-      isPlaying: state.isPlaying,
-    };
-  }));
+
+  const { activeTab, setActiveTab } = useBottomTabsStore(
+    useShallow((state) => {
+      return {
+        activeTab: state.activeTab,
+        setActiveTab: state.setActiveTab,
+      };
+    }),
+  );
+
+  const { addSongs, playSong, isPlaying } = usePlayerStore(
+    useShallow((state) => {
+      return {
+        addSongs: state.addSongs,
+        playSong: state.playSong,
+        isPlaying: state.isPlaying,
+      };
+    }),
+  );
 
   const onAddAllToPlaylist = (musicList: Song[]) => {
     const addibleSongsCount = addSongs(musicList);
@@ -38,16 +53,35 @@ export function Home() {
   };
   const handleSearchStart = () => {
     setLoading(true);
+    setActiveTab(TAB_KEY.musicList)
+  };
+
+  const handleSelectCategory = (categoryName: string) => {
+    setCategoryName(categoryName);
+    setActiveTab(TAB_KEY.musicList);
   };
 
   const handleLogoClick = () => {
-    window.open("https://github.com/kian-ruan/cloud-music", '_blank')
+    window.open("https://github.com/kian-ruan/cloud-music", "_blank");
+  };
+
+  const handleChangeTab = (tab: TabKeys) => {
+    setActiveTab(tab);
   };
   return (
     <div className="main-container flex flex-col gap-4 bg-[#FFF]/16 backdrop-blur-xs relative">
       <div className="nav-container gap-2">
-        <div className="logo flex items-center gap-0 shrink-0 flex-nowrap cursor-pointer" onClick={handleLogoClick}>
-          <span className="cursor-pointer"><MusicLogo size={32} fillColor="currentColor" playing={isPlaying} backgroundColor="transparent" /></span>
+        <div
+          className="logo flex items-center gap-0 shrink-0 flex-nowrap cursor-pointer -mt-1"
+          onClick={handleLogoClick}
+        >
+          <span className="cursor-pointer">
+            <MusicLogo
+              size={32}
+              playing={isPlaying}
+              backgroundColor="transparent"
+            />
+          </span>
           <span>云音乐</span>
         </div>
         <SearchMusic
@@ -57,14 +91,24 @@ export function Home() {
         />
       </div>
       <div className="flex gap-4 h-[calc(100%-60px)] content-container  w-full">
-        <div className="content-section w-[330px] shrink-0">
+        <div
+          className={cn(
+            "content-section w-[330px] shrink-0",
+            activeTab === TAB_KEY.discover ? "flex!" : "hidden",
+          )}
+        >
           <Category
-            onSelectCategory={setCategoryName}
+            onSelectCategory={handleSelectCategory}
             onSearchComplete={handleSearchComplete}
             onSearchStart={handleSearchStart}
           />
         </div>
-        <div className="playlist-section relative w-[330px] shrink-0">
+        <div
+          className={cn(
+            "playlist-section relative w-[330px] shrink-0",
+            activeTab === TAB_KEY.musicList ? "flex!" : "hidden",
+          )}
+        >
           <MusicList
             musicList={musicList}
             loading={loading}
@@ -72,8 +116,16 @@ export function Home() {
             onAddAllToPlaylist={onAddAllToPlaylist}
           />
         </div>
-        <Player />
+        <div
+          className={cn(
+            `player-section min-w-[360px] flex-1`,
+            activeTab === TAB_KEY.player ? "flex!" : "hidden",
+          )}
+        >
+          <Player />
+        </div>
       </div>
+      <BottomTab value={activeTab} onChange={handleChangeTab} className="foot-tabs" />
     </div>
   );
 }

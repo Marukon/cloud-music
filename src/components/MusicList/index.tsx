@@ -17,10 +17,12 @@ export function MusicList(props: MusicListProps) {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="pb-2 flex items-center justify-between px-3">
-        <span className="flex gap-1 items-center font-medium">
-          <ListMusic size={20} />
-          <span className="text-[16px] font-medium">歌曲列表</span>
+      <div className="pb-2 flex items-center justify-between">
+        <span className="flex">
+          <span className="music-list-title flex gap-1 items-center font-medium">
+            <ListMusic size={20} />
+            <span className="text-[16px] font-medium">歌曲列表</span>
+          </span>
         </span>
         {loading && (
           <div className="flex flex-1 items-center justify-center h-5 relative">

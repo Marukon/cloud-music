@@ -8,7 +8,7 @@ export type MusicItem = {
   duration?: number;
 };
 
-export type SearchMusicRequest = { word: string; limit: number };
+export type SearchMusicRequest = { word: string; };
 
 export type SearchMusicResponse<T = MusicItem> = {
   songs: T[];

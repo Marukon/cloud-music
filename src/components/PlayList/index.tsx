@@ -61,8 +61,8 @@ export function PlayList() {
 
   return (
     <div className="flex flex-1 min-h-0 flex-col bg-[#FFF]/4 rounded-[8px] px-2 mt-3 overflow-hidden select-none">
-      <div className="flex min-h-0 gap-2 flex-1 w-full py-2">
-        <div className="flex flex-col w-[130px] gap-2 h-full border-r border-[#FFFF]/10  pr-2 overflow-y-hidden">
+      <div className="flex min-h-0 gap-2 flex-1 w-full py-1 player-list-container">
+        <div className="flex flex-col w-[130px] gap-2 h-full border-r border-[#FFFF]/10  pr-2 overflow-y-hidden play-list-tags">
           {PLAY_LIST_ITEMS.map((item) => {
             const isActive = activePlayListKey === item.key;
             const { key, label } = item;

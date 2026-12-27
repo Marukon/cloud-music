@@ -77,23 +77,23 @@ export function Category(props: CategoryProps) {
           })}
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 overflow-y-auto pl-18.25 w-77">
+      <div className="flex flex-wrap gap-2 overflow-y-auto pl-18.25">
         {singerList.map((item) => {
           const { imgurl, singername, singerid } = item;
           const url = imgurl.replace("{size}", "100");
           return (
             <div
-              className="flex flex-col items-center gap-2 cursor-pointer w-12.5 p-1 hover:bg-white/10 rounded-sm group/song-item"
+              className="flex flex-col items-center gap-2 cursor-pointer w-12.5 p-1 hover:bg-white/10 max-w-[50px] overflow-hidden rounded-sm group/song-item shrink-0"
               key={singerid}
               onClick={() => handleSearch(singername)}
               title={singername}
             >
               <img
-                className="w-[40px] h-[40px] rounded-[4px]"
+                className="w-[40px] max-h-[40px] rounded-[4px] block"
                 src={url}
                 alt={singername}
               />
-              <span className="text-center line-clamp-2 text-[10px] group-hover/song-item:text-[#03dd6c]">
+              <span className="text-center line-clamp-2 group-hover/song-item:text-[#03dd6c]">
                 {singername}
               </span>
             </div>
