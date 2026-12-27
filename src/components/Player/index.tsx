@@ -9,10 +9,8 @@ import { useAmplitude } from "@/hooks/useAmplitude";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { downloadLyrics, downloadMusic } from "@/utils/download";
 import {
-  AArrowDown,
   ArrowDownFromLine,
   ChevronDown,
-  CloudDownload,
   Download,
   Heart,
   Pause,
