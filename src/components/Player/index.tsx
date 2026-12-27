@@ -164,7 +164,7 @@ export function Player() {
   const isFavorite = isFavoriteSong(playingSong as Song);
 
   return (
-    <div className="player-section min-w-[360px] flex-1">
+    <>
       <div className="current-song relative flex items-center justify-between">
         <div className="flex flex-col items-center justify-center w-[50%]">
           <div className="flex-col items-center justify-center w-full">
@@ -323,6 +323,6 @@ export function Player() {
       </div>
 
       <PlayList />
-    </div>
+    </>
   );
 }

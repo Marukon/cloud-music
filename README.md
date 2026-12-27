@@ -27,7 +27,7 @@
 
 | 播放器 | 分类 | 歌曲列表 |
 | :---: | :---: | :---: |
-| <img src="./src/assets/mobile-screenshot.png" alt="移动端：分类与发现" width="240"> | <img src="./src/assets/mobile-screenshot2.png" alt="移动端：歌曲列表" width="240"> | <img src="./src/assets/mobile-screenshot3.png" alt="移动端：播放器与歌词" width="240"> |
+| <img src="./src/assets/mobile-screenshot4.png" alt="移动端：分类与发现" width="240"> | <img src="./src/assets/mobile-screenshot5.png" alt="移动端：歌曲列表" width="240"> | <img src="./src/assets/mobile-screenshot6.png" alt="移动端：播放器与歌词" width="240"> |
 
 ## 技术栈
 

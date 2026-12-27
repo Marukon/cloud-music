@@ -159,7 +159,7 @@ export function VirtualizerMusicList({
                 aria-setsize={songs.length}
                 style={{ top: start, height: size }}
                 className={cn(
-                  "absolute inset-x-0 flex items-center justify-between gap-2 px-2 py-1 hover:bg-[#FFF]/10 rounded-[4px] cursor-pointer group/music-item",
+                  "absolute inset-x-0 flex items-center justify-between gap-2 px-1 py-1 hover:bg-[#FFF]/10 rounded-[4px] cursor-pointer group/music-item",
                   isActive && "bg-[#FFF]/10",
                 )}
                 onDoubleClick={() => onPlaySong(song)}

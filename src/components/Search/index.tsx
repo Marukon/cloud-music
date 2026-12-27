@@ -18,7 +18,7 @@ export function SearchMusic(props: SearchMusicProps) {
     queryKey: ["searchMusic", keyword],
     queryFn: async () => {
       onSearchStart?.();
-      const { data } = await searchMusic({ word: keyword, limit: 50 });
+      const { data } = await searchMusic({ word: keyword });
       const { songs } = data ?? {};
       onSearchComplete?.(songs as Song[]);
       return songs as Song[];
@@ -35,7 +35,7 @@ export function SearchMusic(props: SearchMusicProps) {
       return
     }
     onSearchStart?.();
-    const { data } = await searchMusic({ word: searchWord, limit: 50 });
+    const { data } = await searchMusic({ word: searchWord });
     const { songs } = data ?? {};
     onSearchComplete?.(songs as Song[]);
   };

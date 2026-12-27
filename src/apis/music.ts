@@ -16,6 +16,7 @@ import type {
 export async function searchMusic(data: SearchMusicRequest): Promise<ApiResponse<SearchMusicResponse<Song>>> {
   const response = await get<SearchMusicResponse>('/api.php', {
     act: 'searchmusic',
+    limit: 100,
     ...data,
   });
   return {
