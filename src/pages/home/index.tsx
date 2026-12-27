@@ -85,7 +85,7 @@ export function Home() {
       {activeTab === TAB_KEY.musicList && (
         <div className="nav-container gap-2">
           <div
-            className="logo flex items-center gap-0 shrink-0 flex-nowrap cursor-pointer -mt-1"
+            className="logo flex items-center gap-0 shrink-0 flex-nowrap cursor-pointer -ml-1"
             onClick={handleLogoClick}
           >
             <span className="cursor-pointer">

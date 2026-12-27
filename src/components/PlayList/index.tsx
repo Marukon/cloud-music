@@ -62,7 +62,7 @@ export function PlayList() {
   return (
     <div className="flex flex-1 min-h-0 flex-col bg-[#FFF]/4 rounded-[8px] px-2 mt-3 overflow-hidden select-none">
       <div className="flex min-h-0 gap-2 flex-1 w-full py-1 player-list-container">
-        <div className="flex flex-col w-[130px] gap-2 h-full border-r border-[#FFFF]/10  pr-2 overflow-y-hidden play-list-tags">
+        <div className="flex flex-col gap-2 h-full border-r border-[#FFFF]/10 pr-2 overflow-y-hidden play-list-tags">
           {PLAY_LIST_ITEMS.map((item) => {
             const isActive = activePlayListKey === item.key;
             const { key, label } = item;
@@ -70,29 +70,31 @@ export function PlayList() {
               <div
                 key={key}
                 className={cn(
-                  `flex gap-1 items-center p-2 cursor-pointer hover:bg-[#FFF]/10 rounded-[4px]`,
+                  `flex gap-1 items-center p-1.5 cursor-pointer hover:bg-[#FFF]/10 rounded-[6px] shrink-0`,
                   isActive ? "bg-[#FFF]/10" : "",
                 )}
                 onClick={() => setActivePlayListKey(key)}
               >
-                {key === PLAY_LIST_KEY.FAVORITE && (
-                  <Heart
-                    size={16}
-                    className={cn(isActive ? "text-[#03dd6c]" : "")}
-                  />
-                )}
-                {key === PLAY_LIST_KEY.HISTORY && (
-                  <Clock
-                    size={16}
-                    className={cn(isActive ? "text-[#03dd6c]" : "")}
-                  />
-                )}
-                {key === PLAY_LIST_KEY.DEFAULT && (
-                  <ListMusic
-                    size={16}
-                    className={cn(isActive ? "text-[#03dd6c]" : "")}
-                  />
-                )}
+                <span className="flex shrink-0 size-4">
+                  {key === PLAY_LIST_KEY.FAVORITE && (
+                    <Heart
+                      size={16}
+                      className={cn(isActive ? "text-[#03dd6c]" : "")}
+                    />
+                  )}
+                  {key === PLAY_LIST_KEY.HISTORY && (
+                    <Clock
+                      size={16}
+                      className={cn(isActive ? "text-[#03dd6c]" : "")}
+                    />
+                  )}
+                  {key === PLAY_LIST_KEY.DEFAULT && (
+                    <ListMusic
+                      size={16}
+                      className={cn(isActive ? "text-[#03dd6c]" : "")}
+                    />
+                  )}
+                </span>
                 <span className={cn(isActive ? "text-[#03dd6c]" : "")}>
                   {label}
                 </span>

@@ -19,7 +19,7 @@ export function MusicList(props: MusicListProps) {
     <div className="flex flex-col h-full">
       <div className="pb-2 flex items-center justify-between">
         <span className="flex">
-          <span className="music-list-title flex gap-1 items-center font-medium">
+          <span className="music-list-title flex gap-1 items-center">
             <ListMusic size={20} />
             <span className="">歌曲列表</span>
           </span>

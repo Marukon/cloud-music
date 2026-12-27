@@ -10,8 +10,10 @@ import { usePlayerStore } from "@/stores/usePlayerStore";
 import { downloadLyrics, downloadMusic } from "@/utils/download";
 import {
   AArrowDown,
-  AudioLines,
+  ArrowDownFromLine,
+  ChevronDown,
   CloudDownload,
+  Download,
   Heart,
   Pause,
   Play,
@@ -163,6 +165,8 @@ export function Player() {
 
   const isFavorite = isFavoriteSong(playingSong as Song);
 
+  const qualityLabel = QUALITY_OPTIONS.find((item) => item.value === quality)?.label;
+
   return (
     <>
       <div className="current-song relative flex items-center justify-between">
@@ -280,14 +284,15 @@ export function Player() {
               onClick={handleDownloadMusic}
               title="下载歌曲"
             >
-              <CloudDownload size={14} />
+              <Download  size={14} />
             </div>
             <div
               className="cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c] text-sm"
               onClick={handleDownloadLyrics}
               title="下载歌词"
             >
-              <AArrowDown size={18} />
+              {/* <AArrowDown size={18} /> */}
+              <ArrowDownFromLine size={14}/>
             </div>
 
             <MoreMenu
@@ -298,10 +303,11 @@ export function Player() {
               }}
             >
               <span
-                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c]"
+                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-[#03dd6c] text-[12px] whitespace-nowrap"
                 title="音质设置"
               >
-                <AudioLines size={18} />
+                {qualityLabel}
+                <ChevronDown size={14} />
               </span>
             </MoreMenu>
 
@@ -313,7 +319,7 @@ export function Player() {
               onClick={handleAddToFavorite}
               title={isFavorite ? "取消收藏" : "添加到收藏"}
             >
-              <Heart size={18} fill={isFavorite ? "#03dd6c" : "transparent"} />
+              <Heart size={14} fill={isFavorite ? "#03dd6c" : "transparent"} />
             </div>
           </div>
         </div>
