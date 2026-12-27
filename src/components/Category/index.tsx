@@ -77,19 +77,19 @@ export function Category(props: CategoryProps) {
           })}
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 overflow-y-auto">
+      <div className="flex flex-wrap gap-2 overflow-y-auto justify-between">
         {singerList.map((item) => {
           const { imgurl, singername, singerid } = item;
           const url = imgurl.replace("{size}", "100");
           return (
             <div
-              className="flex flex-col items-center gap-2 cursor-pointer w-12.5 p-1 hover:bg-white/10 max-w-[50px] overflow-hidden rounded-sm group/song-item shrink-0"
+              className="flex flex-col items-center gap-1 cursor-pointer w-15 p-1 hover:bg-white/10 max-w-[50px] overflow-hidden rounded-sm group/song-item shrink-0 text-[12px]"
               key={singerid}
               onClick={() => handleSearch(singername)}
               title={singername}
             >
               <img
-                className="w-[40px] max-h-[40px] rounded-[4px] block"
+                className="w-[48px] max-h-[48px] rounded-[4px] block"
                 src={url}
                 alt={singername}
               />
