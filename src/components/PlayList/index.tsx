@@ -108,7 +108,7 @@ export function PlayList() {
                 className="text-[12px] text-red-400 py-1 px-2 cursor-pointer rounded-md hover:underline"
                 onClick={handleDeleteList}
               >
-                删除列表
+                清空列表
               </span>
             </div>
           )}

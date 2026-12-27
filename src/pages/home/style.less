@@ -390,6 +390,7 @@ body {
 .animate-record-spin {
   animation: record-spin 10s linear infinite;
   animation-play-state: running;
+  will-change: transform;
 }
 
 .animate-record-spin.paused {
@@ -457,7 +458,7 @@ body {
   }
 
   .content-container {
-    height: calc(100% - 110px);
+    // height: calc(100% - 100px);
     overflow-x: hidden;
     gap: 0px
 
@@ -474,11 +475,8 @@ body {
     display: none;
     min-width: auto;
   }
-
-  html,
-  body,
-  #root {
-    overflow: auto;
+  .playlist-section{
+    padding-bottom: 50px;
   }
 
   .play-list-tags {
@@ -497,5 +495,14 @@ body {
   }
   .music-list-title{
     display: none;
+  }
+  .search-input,.search-btn{
+    padding: 6px 10px;
+  }
+  .search-container{
+    font-size: 12px;
+    max-width: 240px;
+  }
+  .category-button{
   }
 }

@@ -21,7 +21,7 @@ export function MusicList(props: MusicListProps) {
         <span className="flex">
           <span className="music-list-title flex gap-1 items-center font-medium">
             <ListMusic size={20} />
-            <span className="text-[16px] font-medium">歌曲列表</span>
+            <span className="">歌曲列表</span>
           </span>
         </span>
         {loading && (

@@ -98,7 +98,8 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
         songs:
           playlistKey === PLAY_LIST_KEY.DEFAULT
             ? state.songs.map((item) =>
-                item.id === id ? { ...item, url, lyrics } : item,
+              // 这里不更新url，每次都重新播放
+                item.id === id ? { ...item, lyrics } : item,
               )
             : state.songs,
       }));

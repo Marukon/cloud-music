@@ -77,7 +77,7 @@ export function Category(props: CategoryProps) {
           })}
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 overflow-y-auto pl-18.25">
+      <div className="flex flex-wrap gap-2 overflow-y-auto">
         {singerList.map((item) => {
           const { imgurl, singername, singerid } = item;
           const url = imgurl.replace("{size}", "100");
