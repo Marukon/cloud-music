@@ -13,6 +13,7 @@ import { amplitudeAdapter } from "../utils/AmplitudeAdapter";
 import { getMusicLyrics, getMusicUrl } from "../apis/music";
 import { usePlayeListStore } from "./usePlayListStore";
 import { MAX_CACHED_SONGS } from "../constant/config";
+import { isMobileDevice } from "@/utils";
 
 type TrackChangeReason = "manual" | "ended";
 
@@ -81,10 +82,10 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
           getMusicLyrics({ id: Number(id) }).then(
             (result) => result.data?.lyric ?? "",
           ),
-          // 每次重新获取url
-          getMusicUrl({ id: Number(id), quality: get().quality }).then(
-            (result) => result.data?.url ?? "",
-          ),
+        // 每次重新获取url
+        getMusicUrl({ id: Number(id), quality: get().quality }).then(
+          (result) => result.data?.url ?? "",
+        ),
       ]);
       if (pendingPlayback !== request || !url) return;
 
@@ -98,7 +99,7 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
         songs:
           playlistKey === PLAY_LIST_KEY.DEFAULT
             ? state.songs.map((item) =>
-              // 这里不更新url，每次都重新播放
+                // 这里不更新url，每次都重新播放
                 item.id === id ? { ...item, lyrics } : item,
               )
             : state.songs,
@@ -182,7 +183,7 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
     isPlaying: false,
     setIsPlaying: (isPlaying: boolean) => set({ isPlaying }),
     songs: [],
-    quality: QUALITY.lossless,
+    quality: isMobileDevice() ? QUALITY.standard : QUALITY.exhigh,
     volume: 80,
     playingSong: null,
     playingPlaylistKey: PLAY_LIST_KEY.DEFAULT,

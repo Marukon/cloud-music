@@ -13,6 +13,7 @@
 //   "audio/x-aiff": "aiff",
 // };
 
+import { usePlayerStore } from "@/stores/usePlayerStore";
 import { getMusicLyrics, getMusicUrl } from "../apis/music";
 import { QUALITY } from "../constant";
 
@@ -70,7 +71,7 @@ async function detectAudioFormat(blob: Blob) {
   return "bin";
 }
 
-export async function downloadMusic(url: string, songName: string) {
+async function downloadMusic(url: string, songName: string) {
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -130,12 +131,12 @@ export async function downloadMusicById(params: {
   const { id, name, artist } = params;
   const { data } = await getMusicUrl({
     id,
-    quality: QUALITY.lossless,
+    quality: usePlayerStore.getState().quality ?? QUALITY.exhigh,
   });
   const { url } = data ?? {};
   if (url) {
     const songName = `${name} - ${artist}`;
-    downloadMusic(url, songName);
+    await downloadMusic(url, songName);
   }
 }
 

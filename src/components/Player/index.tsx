@@ -1,13 +1,14 @@
 import {
   PLAY_MODE,
   PLAY_MODE_OPTIONS,
+  QUALITY,
   QUALITY_OPTIONS,
   type PlayModeType,
   type QualityType,
 } from "@/constant";
 import { useAmplitude } from "@/hooks/useAmplitude";
 import { usePlayerStore } from "@/stores/usePlayerStore";
-import { downloadLyrics, downloadMusic } from "@/utils/download";
+import { downloadLyrics, downloadMusicById } from "@/utils/download";
 import {
   ArrowDownFromLine,
   ChevronDown,
@@ -33,6 +34,9 @@ import type { Song } from "amplitudejs";
 import { cn } from "@/utils/cn";
 import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { useShallow } from "zustand/react/shallow";
+import { useLockFn } from "ahooks";
+import { toast } from "@/utils/toast";
+import { isMobileDevice } from "@/utils";
 export type PlayerRef = {
   onAddDefaultPlaylist: (musicList: Song[]) => void;
 };
@@ -69,13 +73,17 @@ export function Player() {
       };
     }),
   );
+  const qualityLabel = QUALITY_OPTIONS.find(
+    (item) => item.value === quality,
+  )?.label;
+
+
   const { isFavoriteSong, toggleFavoriteSong } = usePlayeListStore(
     useShallow((state) => {
       return {
         favoriteSongs: state.favoriteSongs,
         isFavoriteSong: state.isFavoriteSong,
         toggleFavoriteSong: state.toggleFavoriteSong,
-
       };
     }),
   );
@@ -111,22 +119,32 @@ export function Player() {
   };
 
   const handleQualityChange = (quality: QualityType) => {
+    if(([QUALITY.exhigh, QUALITY.lossless] as QualityType[]).includes(quality) && isMobileDevice()){
+      const label = QUALITY_OPTIONS.find(
+        (item) => item.value === quality,
+      )?.label;
+      toast.info({
+        description: `当前已切换 ${label}，请注意流量消耗情况`,
+      });
+    }
     setQuality(quality);
   };
 
-  const handleDownloadMusic = () => {
-    const { name = "", artist = "", url = "" } = playingSong ?? {};
-    if (url) {
-      downloadMusic(url as string, (name + "-" + artist) as string);
-    }
-  };
+  const handleDownloadMusic = useLockFn(async () => {
+    const { name = "", artist = "", id } = playingSong ?? {};
+    const toastId = toast.loading({
+      description: "正在获取下载信息...",
+    });
+    await downloadMusicById({ id: id as number, name, artist });
+    toast.close(toastId);
+  });
 
-  const handleDownloadLyrics = async () => {
+  const handleDownloadLyrics = useLockFn(async () => {
     const { name = "", artist = "", lyrics } = playingSong ?? {};
     if (lyrics) {
       downloadLyrics(lyrics as string, (name + "-" + artist) as string);
     }
-  };
+  });
 
   const handlePlayModeChange = (playMode: PlayModeType) => {
     setPlayMode(playMode);
@@ -162,8 +180,6 @@ export function Player() {
   };
 
   const isFavorite = isFavoriteSong(playingSong as Song);
-
-  const qualityLabel = QUALITY_OPTIONS.find((item) => item.value === quality)?.label;
 
   return (
     <>
@@ -268,7 +284,7 @@ export function Player() {
               }}
             >
               <span
-                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)]"
+                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-(--app-theme-color)"
                 title="播放模式"
               >
                 {playMode === PLAY_MODE.shuffle && <Shuffle size={14} />}
@@ -278,19 +294,18 @@ export function Player() {
             </MoreMenu>
 
             <div
-              className="cursor-pointer  p-1  hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)]"
+              className="cursor-pointer  p-1  hover:bg-gray-500/20 rounded-md hover:text-(--app-theme-color)"
               onClick={handleDownloadMusic}
               title="下载歌曲"
             >
-              <Download  size={14} />
+              <Download size={14} />
             </div>
             <div
-              className="cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)] text-sm"
+              className="cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-(--app-theme-color) text-sm"
               onClick={handleDownloadLyrics}
               title="下载歌词"
             >
-              {/* <AArrowDown size={18} /> */}
-              <ArrowDownFromLine size={14}/>
+              <ArrowDownFromLine size={14} />
             </div>
 
             <MoreMenu
@@ -301,7 +316,7 @@ export function Player() {
               }}
             >
               <span
-                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)] text-[12px] whitespace-nowrap"
+                className="flex items-center  p-1 hover:bg-gray-500/20 rounded-md hover:text-(--app-theme-color) text-[12px] whitespace-nowrap"
                 title="音质设置"
               >
                 {qualityLabel}
@@ -311,13 +326,16 @@ export function Player() {
 
             <div
               className={cn(
-                `cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)] text-sm`,
-                isFavorite ? "text-[var(--app-theme-color)]" : "",
+                `cursor-pointer p-1  hover:bg-gray-500/20 rounded-md hover:text-(--app-theme-color) text-sm`,
+                isFavorite ? "text-(--app-theme-color)" : "",
               )}
               onClick={handleAddToFavorite}
               title={isFavorite ? "取消收藏" : "添加到收藏"}
             >
-              <Heart size={14} fill={isFavorite ? "var(--app-theme-color)" : "transparent"} />
+              <Heart
+                size={14}
+                fill={isFavorite ? "var(--app-theme-color)" : "transparent"}
+              />
             </div>
           </div>
         </div>

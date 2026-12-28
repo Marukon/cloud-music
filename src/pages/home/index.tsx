@@ -71,7 +71,6 @@ export function Home() {
     toast.success({
       description: `欢迎光临云音乐~`,
     });
-    window.open("https://github.com/kian-ruan/cloud-music", "_blank");
   };
 
   const handleChangeTab = (tab: TabKeys) => {

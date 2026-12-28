@@ -1,5 +1,4 @@
 import { cn } from "@/utils/cn";
-import "./style.css";
 
 interface MusicLogoProps {
   size?: number;
