@@ -19,6 +19,7 @@ export default defineConfig({
         'icons.svg',
         'logo_192x192.png',
         'logo_512x512.png',
+        'pwa-maskable-512x512.png'
       ],
       manifest: {
         name: '云音乐 · Cloud Music',
@@ -46,7 +47,7 @@ export default defineConfig({
             purpose: 'any',
           },
           {
-            src: 'logo_512x512.png',
+            src: 'pwa-maskable-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
