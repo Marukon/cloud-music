@@ -7,12 +7,18 @@ import { useEffect, useState } from "react";
 type CategoryWangyiyunProps = {
   onSearchComplete: (list: Song[]) => void;
   onSearchStart: () => void;
+  onSelectCategory: (name: string) => void;
+};
+
+type CategoryItem = {
+  id: number;
+  name: string;
 };
 
 const initialId = gequbao_wangyiyun[0]?.id;
 
 export function CategoryWangyiyun(props: CategoryWangyiyunProps) {
-  const { onSearchComplete, onSearchStart } = props;
+  const { onSearchComplete, onSearchStart, onSelectCategory } = props;
   const [listId, setListId] = useState(initialId);
   const { data, isFetching } = useQuery({
     queryKey: ["gequbao_wangyiyun_init_data" + listId],
@@ -26,9 +32,10 @@ export function CategoryWangyiyun(props: CategoryWangyiyunProps) {
     // refetchOnMount: "always",
   });
 
-  const handleSearch = async (item: { id: number; name: string }) => {
-    const { id } = item;
+  const handleSearch = async (item: CategoryItem) => {
+    const { id, name } = item;
     setListId(id);
+    onSelectCategory?.(name);
   };
 
   useEffect(() => {
@@ -45,7 +52,7 @@ export function CategoryWangyiyun(props: CategoryWangyiyunProps) {
 
   return (
     <div className="flex gap-2 flex-wrap">
-      <span className="flex shrink-0 py-0.5">网易云榜: </span>
+      <span className="flex shrink-0 py-0.5">榜单分类: </span>
       <div className="flex-1 gap-1 flex flex-wrap">
         {gequbao_wangyiyun.map((item) => {
           const { id, name } = item;

@@ -13,3 +13,11 @@ export function musicToSong(music: MusicItem): Song {
     duration,
   };
 }
+
+
+export function isMobileDevice() {
+  const ua = navigator.userAgent;
+
+  return /Android|iPhone|iPod|Mobile|HarmonyOS|HMOS/i.test(ua)
+    || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+}

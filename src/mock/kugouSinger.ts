@@ -6229,11 +6229,11 @@ export const kugouSingerData = {
       },
       {
         key: 1,
-        value: "男",
+        value: "男歌手",
       },
       {
         key: 2,
-        value: "女",
+        value: "女歌手",
       },
     ],
   },

@@ -8,8 +8,8 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { useLockFn } from "ahooks";
 import type { Song } from "amplitudejs";
 import {
-  AArrowDown,
-  CloudDownload,
+  ArrowDownFromLine,
+  Download,
   Ellipsis,
   Heart,
   Pause,
@@ -17,7 +17,14 @@ import {
 } from "lucide-react";
 import { Empty } from "../Empty";
 import { PlayingIcon } from "../PlayingIcon";
-import { useCallback, useEffect, useImperativeHandle, useMemo, useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+} from "react";
+import { toast } from "@/utils/toast";
 
 const SONG_ROW_HEIGHT = 32;
 const SONG_ROW_GAP = 8;
@@ -92,12 +99,20 @@ export function VirtualizerMusicList({
 
   const handleDownloadMusic = useLockFn(
     async ({ id, name = "", artist = "" }: Song) => {
+      const toastId = toast.loading({
+        description: "正在获取下载信息...",
+      });
       await downloadMusicById({ id, name, artist });
+      toast.close(toastId);
     },
   );
   const handleDownloadLyrics = useLockFn(
     async ({ id, name = "", artist = "" }: Song) => {
+      const toastId = toast.loading({
+        description: "正在获取下载信息...",
+      });
       await downloadLyricsById({ id, name, artist });
+      toast.close(toastId);
     },
   );
 
@@ -133,12 +148,10 @@ export function VirtualizerMusicList({
               {
                 key: "play",
                 label: isPlayingSong ? "暂停播放" : "立即播放",
-                icon: (
-                  isPlayingSong ? (
-                    <Pause  size={14} strokeWidth={2} />
-                  ) : (
-                    <Play size={14} strokeWidth={2} />
-                  )
+                icon: isPlayingSong ? (
+                  <Pause size={14} strokeWidth={2} />
+                ) : (
+                  <Play size={14} strokeWidth={2} />
                 ),
                 onClick: () => onPlaySong(song),
               },
@@ -147,9 +160,11 @@ export function VirtualizerMusicList({
                 label: isFavorite ? "取消收藏" : "添加到收藏",
                 icon: (
                   <Heart
-                    size={15}
+                    size={14}
                     fill={isFavorite ? "var(--app-theme-color)" : "transparent"}
-                    className={isFavorite ? "text-[var(--app-theme-color)]" : undefined}
+                    className={
+                      isFavorite ? "text-[var(--app-theme-color)]" : undefined
+                    }
                   />
                 ),
                 onClick: () => toggleFavoriteSong(song),
@@ -157,13 +172,13 @@ export function VirtualizerMusicList({
               {
                 key: "download",
                 label: "下载歌曲",
-                icon: <CloudDownload size={15} />,
+                icon: <Download size={14} />,
                 onClick: () => handleDownloadMusic(song),
               },
               {
                 key: "download-lyrics",
                 label: "下载歌词",
-                icon: <AArrowDown size={15} />,
+                icon: <ArrowDownFromLine size={14} />,
                 onClick: () => handleDownloadLyrics(song),
               },
             ];

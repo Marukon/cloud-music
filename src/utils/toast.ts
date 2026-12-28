@@ -20,4 +20,11 @@ export const toast = {
   info: (options: ToastOptions) => addToast("info", options),
   warning: (options: ToastOptions) => addToast("warning", options),
   close: toastManager.close,
+  loading: (options: ToastOptions) => {
+    return addToast("loading", {
+      ...options,
+      type: "loading",
+      timeout: 0, // 不自动关闭
+    })
+  },
 };

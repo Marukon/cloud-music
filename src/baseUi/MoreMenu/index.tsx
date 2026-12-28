@@ -102,7 +102,7 @@ export function MoreMenu({
                   )}
                 >
                   {item.icon && (
-                    <span className="flex shrink-0 items-center">
+                    <span className="flex shrink-0 items-center size-4">
                       {item.icon}
                     </span>
                   )}

@@ -1,8 +1,9 @@
 import { kugouSingerData } from "@/mock/kugouSinger";
 import { CategoryWangyiyun } from "./Wangyiyun";
-import "./style.css";
 import type { Song } from "amplitudejs";
 import { useState } from "react";
+import "./style.css";
+
 type CategoryProps = {
   onSelectCategory: (singername: string) => void;
   onSearchStart: () => void;
@@ -25,6 +26,7 @@ export function Category(props: CategoryProps) {
       <CategoryWangyiyun
         onSearchComplete={onSearchComplete}
         onSearchStart={onSearchStart}
+        onSelectCategory={onSelectCategory}
       />
       <div className="flex gap-2  flex-wrap">
         <span className="flex shrink-0 py-0.5">歌曲类型: </span>
