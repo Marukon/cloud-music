@@ -19,7 +19,6 @@ export default defineConfig({
         'icons.svg',
         'logo_192x192.png',
         'logo_512x512.png',
-        'logo_1024x1024.png',
       ],
       manifest: {
         name: '云音乐 · Cloud Music',
@@ -31,8 +30,8 @@ export default defineConfig({
         scope: '/cloud-music/',
         display: 'standalone',
         orientation: 'portrait-primary',
-        background_color: '#121212',
-        theme_color: '#03dd6c',
+        background_color: '#323c42',
+        theme_color: '#323c42',
         icons: [
           {
             src: 'logo_192x192.png',
