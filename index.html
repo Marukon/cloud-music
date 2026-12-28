@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="manifest.type" content="browser_action" />
+    <meta name="theme-color" content="#03dd6c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="云音乐" />
 
     <title>云音乐 · Cloud Music - 在线听音乐播放器</title>
     <meta
@@ -58,6 +62,10 @@
       id="J_favicon"
       type="image/svg+xml"
       href="%BASE_URL%icons.svg"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="%BASE_URL%logo_192x192.png"
     />
     <style>
       html,
@@ -188,10 +196,10 @@
           }
 
           if (hour >= 12 && hour < 18) {
-            return THEME_COLORS.afternoon;
+            return THEME_COLORS.morning;
           }
 
-          return THEME_COLORS.evening;
+          return THEME_COLORS.morning;
         }
         function setThemeColor() {
           let color = getThemeColor();

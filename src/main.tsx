@@ -5,6 +5,7 @@ import App from "./App.tsx";
 import "./style.css";
 import "@/styles/global.css";
 import { ToastProvider } from "@/baseUi/Toast/index.tsx";
+import { registerPWA } from "./pwa";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,3 +26,6 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   </QueryClientProvider>,
   // </React.StrictMode>,
 );
+
+registerPWA();
+

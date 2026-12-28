@@ -1,7 +1,13 @@
 import { Home } from "@/pages/home";
-function App() {
+import { PwaInstall } from "@/components/PwaInstall";
 
-  return <Home />;
+function App() {
+  return (
+    <>
+      <Home />
+      <PwaInstall />
+    </>
+  );
 }
 
 export default App;
