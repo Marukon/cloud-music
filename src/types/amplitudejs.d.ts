@@ -16,6 +16,11 @@ declare module "amplitudejs" {
 
   export type TimeCallback = () => void;
 
+  export enum MediaSource {
+    PUDUODUO = "puduoduo",
+    QQMP3 = "qqmp3",
+  }
+
   export interface TimeCallbacks {
     [seconds: number]: TimeCallback;
   }
@@ -56,6 +61,8 @@ declare module "amplitudejs" {
 
     // 歌曲时长
     duration?: number;
+
+    mediaSource?: MediaSource;
 
     /** 允许自定义歌曲元数据 */
     // [key: string]: unknown;

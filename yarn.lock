@@ -1591,19 +1591,12 @@
   resolved "https://registry.npmmirror.com/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.1.2.tgz#0d902a22b801755e3a78800816bbeb8276f1b4ec"
   integrity sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==
 
-"@vitejs/plugin-react@^4.4.1 || ^5.0.0 || ^6.0.0", "@vitejs/plugin-react@^6.3.1":
+"@vitejs/plugin-react@^6.3.1":
   version "6.4.0"
   resolved "https://registry.npmmirror.com/@vitejs/plugin-react/-/plugin-react-6.4.0.tgz#27d944edb260c97a193e9fd683ab0fc6d178d032"
   integrity sha512-U2On1kEbvl6L9okr8m5FMTwYmw/FWRStnoiDDJ0LrQFX7MlwliwaauD8xlBwCRGc+GcqqNdymcKd0fdDpAnbfw==
   dependencies:
     "@rolldown/pluginutils" "^1.1.2"
-
-"@wxt-dev/module-react@^1.1.5":
-  version "1.2.2"
-  resolved "https://registry.npmmirror.com/@wxt-dev/module-react/-/module-react-1.2.2.tgz#e165d55506534fe41eb801e10d837a31c8b3ac24"
-  integrity sha512-+lRLi1r9dAXpLySWSIWHLJ1h/nFzR20iQnx3RNrKyA6oJg4+ClOluVXozHjfPg9Okfy/umtffiOopGayASrg6w==
-  dependencies:
-    "@vitejs/plugin-react" "^4.4.1 || ^5.0.0 || ^6.0.0"
 
 acorn@^8.15.0:
   version "8.19.2"

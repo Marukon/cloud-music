@@ -13,8 +13,8 @@ interface ApiRequest {
   data?: Record<string, unknown>;
   bodyType?: BodyType;
   responseType?: ResponseType;
+  baseUrl?: string;
 }
-
 
 export type ApiResponse<T = unknown> = {
   code: number;
@@ -23,12 +23,17 @@ export type ApiResponse<T = unknown> = {
 };
 
 // 仅允许请求指定 API 域名
-function buildUrl(path: string, params?: ApiRequest["params"]): string {
-  const url = new URL(path, API_BASE_URL);
+export function buildUrl(data: {
+  path: string;
+  params?: ApiRequest["params"];
+  baseUrl?: string;
+}): string {
+  const { path, params, baseUrl } = data;
+  const url = new URL(path, baseUrl || API_BASE_URL);
 
-  if (url.origin !== API_BASE_URL) {
-    throw new Error("Invalid API URL");
-  }
+  // if (url.origin !== API_BASE_URL) {
+  //   throw new Error("Invalid API URL");
+  // }
 
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
@@ -47,9 +52,10 @@ export async function requestApi<T = unknown>(config: ApiRequest): Promise<T> {
     data,
     bodyType = "json",
     responseType = "json",
+    baseUrl,
   } = config;
-
-  const url = buildUrl(path, params);
+  const url = buildUrl({ path, params, baseUrl });
+  console.log('rjq config',config, url)
 
   const headers: Record<string, string> = {};
 
@@ -129,40 +135,40 @@ async function sendRequest<T>(payload: ApiRequest): Promise<ApiResponse<T>> {
 // GET JSON
 export function getJson<T = unknown>(
   path: string,
-  params?: ApiRequest["params"],
+  options?: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
     method: "GET",
-    params,
     responseType: "json",
+    ...options,
   });
 }
 
 // POST JSON
 export function post<T = unknown>(
   path: string,
-  data?: Record<string, unknown>,
+  options?: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
     method: "POST",
-    data,
     bodyType: "json",
     responseType: "json",
+    ...options,
   });
 }
 
 // POST Form
 export function postForm<T = unknown>(
   path: string,
-  data?: Record<string, unknown>,
+  options?: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
     method: "POST",
-    data,
     bodyType: "form",
     responseType: "json",
+    ...options
   });
 }

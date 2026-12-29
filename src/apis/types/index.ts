@@ -12,7 +12,7 @@ export type SearchMusicRequest = { word: string; };
 
 export type SearchMusicResponse<T = MusicItem> = {
   songs: T[];
-  total: number;
+  total?: number;
 };
 
 export type GetMusicUrlRequest = {

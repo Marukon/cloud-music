@@ -1,4 +1,4 @@
-import type { Song } from "amplitudejs";
+import { MediaSource, type Song } from "amplitudejs";
 import type { MusicItem } from "../apis/types";
 
 export function musicToSong(music: MusicItem): Song {
@@ -11,8 +11,10 @@ export function musicToSong(music: MusicItem): Song {
     cover_art_url: picUrl,
     id,
     duration,
+    mediaSource: MediaSource.QQMP3,
   };
 }
+
 
 
 export function isMobileDevice() {
