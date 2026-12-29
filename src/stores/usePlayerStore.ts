@@ -42,6 +42,8 @@ interface PlayerState {
   setIsPlaying: (isPlaying: boolean) => void;
   removeSong: (song: Song) => void;
   clearSongs: () => void;
+  /** 播放出错时强制重新获取 url 并重试当前歌曲 */
+  retryPlayingSong: () => Promise<void>;
 }
 
 function insertQueueSongs(
@@ -70,41 +72,82 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
   let pendingPlayback:
     | { songId: Song["id"]; playlistKey: PlayListKeyType }
     | undefined;
+  /** 避免 audio error 与 startPlayback catch 叠加成死循环 */
+  let lastUrlRetryAt = 0;
 
-  const startPlayback = async (song: Song, playlistKey: PlayListKeyType) => {
+  const startPlayback = async (
+    song: Song,
+    playlistKey: PlayListKeyType,
+    options?: { forceRefreshUrl?: boolean },
+  ) => {
     const request = { songId: song.id, playlistKey };
     pendingPlayback = request;
+    const forceRefreshUrl = options?.forceRefreshUrl ?? false;
 
     try {
       const { id } = song;
+      const playListStore = usePlayeListStore.getState();
+      const cachedSong =
+        get().songs.find((item) => item.id === id) ??
+        playListStore.historySongs.find((item) => item.id === id) ??
+        playListStore.favoriteSongs.find((item) => item.id === id);
+      const cachedUrl = forceRefreshUrl
+        ? undefined
+        : (song.url ?? cachedSong?.url);
+      const cachedLyrics = song.lyrics || cachedSong?.lyrics;
+
       const [lyrics, url] = await Promise.all([
-        song.lyrics ||
+        cachedLyrics ||
           getMusicLyrics({ id: Number(id) }).then(
             (result) => result.data?.lyric ?? "",
           ),
-        // 每次重新获取url
-        getMusicUrl({ id: Number(id), quality: get().quality }).then(
-          (result) => result.data?.url ?? "",
-        ),
+        cachedUrl
+          ? Promise.resolve(cachedUrl)
+          : getMusicUrl({ id: Number(id), quality: get().quality }).then(
+              (result) => result.data?.url ?? "",
+            ),
       ]);
       if (pendingPlayback !== request || !url) return;
 
       const playingSong = { ...song, url, lyrics };
-      amplitudeAdapter.playNow(playingSong);
+      await amplitudeAdapter.playNow(playingSong);
       loadedSongId = id;
+
+      // 播放成功后把 url / lyrics 写回各列表中的同一首歌，便于下次复用
       set((state) => ({
         playingSong,
         playingPlaylistKey: playlistKey,
-        // 请求期间队列可能发生变化，只更新仍在默认队列中的同一首歌。
-        songs:
-          playlistKey === PLAY_LIST_KEY.DEFAULT
-            ? state.songs.map((item) =>
-                // 这里不更新url，每次都重新播放
-                item.id === id ? { ...item, lyrics } : item,
-              )
-            : state.songs,
+        songs: state.songs.map((item) =>
+          item.id === id ? { ...item, url, lyrics } : item,
+        ),
       }));
-      usePlayeListStore.getState().addHistorySong(song);
+
+      const latestPlayList = usePlayeListStore.getState();
+      const patchSongMedia = (item: Song) =>
+        item.id === id ? { ...item, url, lyrics } : item;
+
+      if (latestPlayList.isHistorySong(playingSong)) {
+        latestPlayList.setHistorySongs(
+          latestPlayList.historySongs.map(patchSongMedia),
+        );
+      } else {
+        latestPlayList.addHistorySong(playingSong);
+      }
+
+      if (latestPlayList.isFavoriteSong(playingSong)) {
+        latestPlayList.setFavoriteSongs(
+          latestPlayList.favoriteSongs.map(patchSongMedia),
+        );
+      }
+    } catch (err) {
+      console.error("startPlayback error", err);
+      // 播放失败时旧 url 可能已过期，强制重新获取后再试一次
+      if (pendingPlayback === request && !forceRefreshUrl) {
+        await startPlayback({ ...song, url: undefined }, playlistKey, {
+          forceRefreshUrl: true,
+        });
+        return;
+      }
     } finally {
       if (pendingPlayback === request) pendingPlayback = undefined;
     }
@@ -164,7 +207,7 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
       }
 
       // 恢复的选中歌曲还没有加载到播放器，旧播放地址也可能已过期。
-      await startPlayback({ ...playingSong, url: undefined }, playlistKey);
+      await startPlayback({ ...playingSong }, playlistKey);
       return;
     }
 
@@ -181,13 +224,24 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
 
   return {
     isPlaying: false,
-    setIsPlaying: (isPlaying: boolean) => set({ isPlaying }),
     songs: [],
     quality: isMobileDevice() ? QUALITY.standard : QUALITY.exhigh,
     volume: 80,
     playingSong: null,
     playingPlaylistKey: PLAY_LIST_KEY.DEFAULT,
     playMode: PLAY_MODE.sequence,
+    setIsPlaying: (isPlaying: boolean) => set({ isPlaying }),
+    retryPlayingSong: async () => {
+      const { playingSong, playingPlaylistKey } = get();
+      const now = Date.now();
+      if (!playingSong || pendingPlayback || now - lastUrlRetryAt < 3000) return;
+      lastUrlRetryAt = now;
+      await startPlayback(
+        { ...playingSong, url: undefined },
+        playingPlaylistKey,
+        { forceRefreshUrl: true },
+      );
+    },
     addSongs: (incomingSongs) => {
       const { songs } = get();
       const queueIds = new Set(songs.map((song) => song.id));

@@ -11,6 +11,7 @@
 - **发现音乐**：浏览热门榜单，按歌曲类型或歌手分类查找，也可以搜索歌曲、歌手和专辑。
 - **在线播放**：支持播放、暂停、切歌、调整进度和音量，歌词随播放进度滚动并高亮。
 - **管理播放列表**：支持批量添加歌曲，并在本地保存播放列表、播放历史和收藏。
+- **PWA 桌面应用**：支持安装为桌面 / 主屏幕应用，独立窗口运行，接近原生 App 体验；应用壳与静态资源可离线打开（听歌仍需联网）。
 - **音源说明**：曲库与播放资源来自歌曲宝站点（[gequbao.cc](https://gequbao.cc)）。
 
 ## 界面截图
@@ -35,7 +36,20 @@
 - **界面与样式**：Base UI、Tailwind CSS 4、Less、Lucide React。
 - **状态与数据**：Zustand 管理播放状态和本地持久化；TanStack Query 管理请求和缓存；TanStack Virtual 用于歌曲列表的虚拟滚动。
 - **音频与歌词**：AmplitudeJS 负责音频播放，Lyrica 负责歌词解析与同步。
+- **PWA**：`vite-plugin-pwa` + Service Worker，提供可安装能力与应用壳缓存。
 - **开发与部署**：Yarn 管理依赖，Oxlint 检查代码，GitHub Actions 构建并部署到 GitHub Pages。
+
+## 安装为桌面应用（PWA）
+
+在 Chrome / Edge 打开 [在线地址](https://kian-ruan.github.io/cloud-music/)，可通过以下方式安装：
+
+- 地址栏右侧的「安装」图标；
+- 浏览器菜单中的「安装应用」/「安装 Cloud Music」；
+- 页面出现「安装到桌面」提示时，点击即可。
+
+安装后会以独立窗口打开，无浏览器地址栏，更接近 App 使用体验。离线时可打开应用壳；搜索与播放依赖网络。
+
+> 本地需用 `yarn build && yarn preview` 验证 PWA（`yarn dev` 默认不启用 Service Worker）。
 
 ## 本地运行
 
@@ -50,7 +64,7 @@ yarn dev
 
 - `yarn lint`：检查代码。
 - `yarn build`：执行 TypeScript 检查并构建到 `dist/`。
-- `yarn preview`：在构建后预览产物。
+- `yarn preview`：在构建后预览产物（可用于验证 PWA 安装与 Service Worker）。
 
 ## 使用声明
 

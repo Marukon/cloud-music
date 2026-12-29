@@ -55,6 +55,7 @@ export function Player() {
     togglePlayback,
     next,
     prev,
+    retryPlayingSong,
   } = usePlayerStore(
     useShallow((state) => {
       return {
@@ -70,6 +71,7 @@ export function Player() {
         togglePlayback: state.togglePlayback,
         next: state.next,
         prev: state.prev,
+        retryPlayingSong: state.retryPlayingSong,
       };
     }),
   );
@@ -97,6 +99,10 @@ export function Player() {
     },
     onEnded: () => {
       next({ reason: "ended" });
+    },
+    onError: (e: MediaError) => {
+      console.error("Amplitude MediaError", e);
+      void retryPlayingSong();
     },
   });
 

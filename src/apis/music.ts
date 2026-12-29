@@ -1,6 +1,6 @@
 import type { Song } from "amplitudejs";
 import { musicToSong } from "../utils";
-import { get, type ApiResponse } from "./core";
+import { getJson, type ApiResponse } from "./core";
 import type {
   GetMusicLyricsRequest,
   GetMusicLyricsResponse,
@@ -14,7 +14,7 @@ import type {
 
 // 搜素列表
 export async function searchMusic(data: SearchMusicRequest): Promise<ApiResponse<SearchMusicResponse<Song>>> {
-  const response = await get<SearchMusicResponse>('/api.php', {
+  const response = await getJson<SearchMusicResponse>('/api.php', {
     act: 'searchmusic',
     limit: 100,
     ...data,
@@ -30,7 +30,7 @@ export async function searchMusic(data: SearchMusicRequest): Promise<ApiResponse
 
 // 获取播放url
 export function getMusicUrl(data: GetMusicUrlRequest) {
-  return get<GetMusicUrlResponse>("/api.php", {
+  return getJson<GetMusicUrlResponse>("/api.php", {
     act: 'musicurl',
     ...data
   });
@@ -39,7 +39,7 @@ export function getMusicUrl(data: GetMusicUrlRequest) {
 
 // 获取网易云榜单列表
 export async function getPlaylist(data: GetPlaylistRequest): Promise<ApiResponse<GetPlaylistResponse<Song>>> {
-  const response = await get<GetPlaylistResponse>("/api.php", {
+  const response = await getJson<GetPlaylistResponse>("/api.php", {
     act: 'playlist',
     ...data
   });
@@ -54,7 +54,7 @@ export async function getPlaylist(data: GetPlaylistRequest): Promise<ApiResponse
 }
 
 export function getMusicLyrics(data: GetMusicLyricsRequest) {
-  return get<GetMusicLyricsResponse>("/api.php", {
+  return getJson<GetMusicLyricsResponse>("/api.php", {
     act: 'lyric',
     ...data
   });

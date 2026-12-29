@@ -31,8 +31,8 @@ export default defineConfig({
         scope: '/cloud-music/',
         display: 'standalone',
         orientation: 'portrait-primary',
-        background_color: '#323c42',
-        theme_color: '#323c42',
+        background_color: '#121212',
+        theme_color: '#32454d',
         icons: [
           {
             src: 'logo_192x192.png',

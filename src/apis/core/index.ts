@@ -127,7 +127,7 @@ async function sendRequest<T>(payload: ApiRequest): Promise<ApiResponse<T>> {
 }
 
 // GET JSON
-export function get<T = unknown>(
+export function getJson<T = unknown>(
   path: string,
   params?: ApiRequest["params"],
 ): Promise<ApiResponse<T>> {
