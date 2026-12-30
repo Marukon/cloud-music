@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import type { Song } from "amplitudejs";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 import { MAX_CACHED_SONGS } from "../constant/config";
-
+import { createSongCacheStorage } from "@/utils/indexDB";
+import { toast } from "@/utils/toast";
 
 function keepLatestSongs(songs: Song[]) {
   return songs.length > MAX_CACHED_SONGS
@@ -88,8 +89,14 @@ export const usePlayeListStore = create<PlayListState>()(
       toggleFavoriteSong: (song: Song) => {
         if (get().isFavoriteSong(song)) {
           get().removeFavoriteSong(song);
+          toast.success({
+            description: `已取消收藏~`,
+          });
         } else {
           get().addFavoriteSong(song);
+          toast.success({
+            description: `已收藏~`,
+          });
         }
       },
 
@@ -97,7 +104,11 @@ export const usePlayeListStore = create<PlayListState>()(
     }),
     {
       name: "playlist-storage",
-      storage: createJSONStorage(() => localStorage),
+      storage: createSongCacheStorage<PlayListState>(
+        "historySongs",
+        "favoriteSongs",
+      ),
+      skipHydration: true,
 
       // 指定需要持久化的状态
       partialize: (state) => ({

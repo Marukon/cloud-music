@@ -19,22 +19,24 @@ import {
 import { useLockFn, useResponsive } from "ahooks";
 import { PlayerTabIcon } from "@/components/PlayerTabIcon";
 import type { CategoryItem } from "@/components/Category/Wangyiyun";
-import { getPlaylist, searchMusic } from "@/apis/music";
+import { searchMusic } from "@/apis/music";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { wangyiyun_category } from "@/mock/wangyiyun";
 import { MEDIAR_ESOURCE, type MediaResource } from "@/constant";
+import {
+  getCategoryMusicListQueryOptions,
+  initialCategoryId,
+} from "@/components/Category/utils";
 
 function getSearchQueryKey(keyword: string) {
   return ["searchMusic", keyword];
 }
 
-const initialId = wangyiyun_category[0]?.id;
 export function Home() {
   const [musicList, setMusicList] = useState<Song[]>([]);
   const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const { xl } = useResponsive();
-  const [categoryId, setCategoryId] = useState<number>(initialId);
+  const [categoryId, setCategoryId] = useState<number>(initialCategoryId);
   const { activeTab, setActiveTab } = useBottomTabsStore(
     useShallow((state) => {
       return {
@@ -45,16 +47,7 @@ export function Home() {
   );
 
   const { data: categoryMusicList, isLoading: isCategoryMusicListLoading } =
-    useQuery({
-      queryKey: ["categoryMusicList" + categoryId],
-      queryFn: async () => {
-        const { data } = await getPlaylist({ id: categoryId as number });
-        const { list = [] } = data ?? {};
-        return list as Song[];
-      },
-      enabled: !!categoryId,
-      staleTime: 1000 * 60 * 60, // 60 分钟,
-    });
+    useQuery(getCategoryMusicListQueryOptions(categoryId));
 
   const { addSongs, playSong, isPlaying } = usePlayerStore(
     useShallow((state) => {
@@ -85,7 +78,7 @@ export function Home() {
 
   const handleLogoClick = () => {
     toast.success({
-      description: `欢迎光临云音乐~`,
+      description: `欢迎光临云音乐,当前已支持网易云和酷我音乐资源~`,
     });
   };
 
@@ -104,7 +97,8 @@ export function Home() {
           queryFn: () => {
             return searchMusic({ word: keyword, resource_scope });
           },
-          staleTime: 1000 * 60 * 60, // 60 分钟,
+          staleTime: Infinity,
+          gcTime: Infinity,
         });
         const { songs = [] } = result?.data ?? {};
         setMusicList(songs as Song[]);
@@ -124,7 +118,7 @@ export function Home() {
 
   useEffect(() => {
     if (categoryMusicList) {
-      setMusicList(categoryMusicList as Song[]);
+      setMusicList(categoryMusicList);
     }
   }, [categoryMusicList]);
 

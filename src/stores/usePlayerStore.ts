@@ -1,5 +1,5 @@
 import { create, type StateCreator } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 import {
   PLAY_LIST_KEY,
   PLAY_MODE,
@@ -15,6 +15,7 @@ import { getMusicLyrics, getMusicUrl } from "../apis/music";
 import { usePlayeListStore } from "./usePlayListStore";
 import { MAX_CACHED_SONGS } from "../constant/config";
 import { isMobileDevice } from "@/utils";
+import { createSongCacheStorage } from "@/utils/indexDB";
 import { toast } from "@/utils/toast";
 
 type TrackChangeReason = "manual" | "ended";
@@ -320,7 +321,8 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
 export const usePlayerStore = create<PlayerState>()(
   persist(createPlayerState, {
     name: "player-storage",
-    storage: createJSONStorage(() => localStorage),
+    storage: createSongCacheStorage<PlayerState>("songs"),
+    skipHydration: true,
     partialize: (state) => ({
       songs: state.songs,
       quality: state.quality,

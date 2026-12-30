@@ -1,5 +1,21 @@
+import { useQuery } from "@tanstack/react-query";
+import type { Song } from "amplitudejs";
 import { Search } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  getCategoryMusicListQueryOptions,
+  initialCategoryId,
+} from "@/components/Category/utils";
+
+const DEFAULT_PLACEHOLDER = "搜索音乐、歌手、专辑...";
+const SUGGESTION_INTERVAL_MS = 10_000;
+
+function selectSongNames(songs: Song[]) {
+  return songs.flatMap(({ name }) => {
+    const title = name?.trim();
+    return title ? [title] : [];
+  });
+}
 
 export type SearchResultItem = {
   keyword: string;
@@ -12,16 +28,36 @@ type SearchMusicProps = {
 export function SearchMusic(props: SearchMusicProps) {
   const { onSearch } = props;
   const inputRef = useRef<HTMLInputElement>(null);
+  const submitButtonRef = useRef<HTMLButtonElement>(null);
+  const pendingKeyword = useRef<string | null>(null);
+  const [songIndex, setSongIndex] = useState(0);
+  const [isFocused, setIsFocused] = useState(false);
+  const { data: songNames = [] } = useQuery({
+    ...getCategoryMusicListQueryOptions(initialCategoryId),
+    // 订阅首页已有的榜单缓存，轮播不重复请求接口。
+    enabled: false,
+    select: selectSongNames,
+  });
+  const songCount = songNames.length;
+  const visibleSuggestion =
+    !isFocused && songCount ? songNames[songIndex % songCount] : undefined;
 
-  const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    if (isFocused || songCount < 2) return;
+
+    const timer = window.setInterval(() => {
+      setSongIndex((index) => (index + 1) % songCount);
+    }, SUGGESTION_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [isFocused, songCount]);
+
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const inputValue = inputRef.current?.value;
-    if (!inputValue) {
-      return;
-    }
-    onSearch?.({
-      keyword: inputValue,
-    });
+    const keyword =
+      inputRef.current?.value.trim() ||
+      (pendingKeyword.current ?? visibleSuggestion);
+    pendingKeyword.current = null;
+    if (keyword) onSearch?.({ keyword });
   };
 
   return (
@@ -33,9 +69,39 @@ export function SearchMusic(props: SearchMusicProps) {
         type="text"
         className="search-input flex-1"
         ref={inputRef}
-        placeholder="搜索音乐、歌手、专辑..."
+        placeholder={
+          visibleSuggestion
+            ? `大家都在听 ${visibleSuggestion}`
+            : DEFAULT_PLACEHOLDER
+        }
+        onFocus={() => setIsFocused(true)}
+        onBlur={({ currentTarget, relatedTarget }) => {
+          // 失焦先于提交；保留空字符串，避免把编辑时的空提交变成推荐搜索。
+          pendingKeyword.current =
+            relatedTarget === submitButtonRef.current
+              ? currentTarget.value.trim()
+              : null;
+          currentTarget.value = "";
+          setIsFocused(false);
+        }}
       />
-      <button className="search-btn flex shrink-0" type="submit">
+      <button
+        className="search-btn flex shrink-0"
+        type="submit"
+        ref={submitButtonRef}
+        onMouseDown={(event) => {
+          if (
+            event.button === 0 &&
+            document.activeElement === inputRef.current
+          ) {
+            event.preventDefault();
+            event.currentTarget.focus();
+          }
+        }}
+        onBlur={() => {
+          pendingKeyword.current = null;
+        }}
+      >
         <Search size={16} />
       </button>
     </form>

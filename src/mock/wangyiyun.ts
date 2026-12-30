@@ -31,7 +31,7 @@ export const wangyiyun_category = [
   },
   {
     id: 2809513713,
-    name: "欧美热歌榜",
+    name: "欧美榜",
   },
   {
     id: 745956260,
