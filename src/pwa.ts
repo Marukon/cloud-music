@@ -6,8 +6,7 @@ export function registerPWA() {
     immediate: true,
     onNeedRefresh() {
       toast.info({
-        title: "发现新版本",
-        description: "即将刷新以完成更新",
+        description: "发现新版本,即将刷新以完成更新~",
         timeout: 4000,
         showClose: true,
       });

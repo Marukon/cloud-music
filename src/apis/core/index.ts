@@ -123,8 +123,7 @@ async function sendRequest<T>(payload: ApiRequest): Promise<ApiResponse<T>> {
     // 相同错误在自动重试时更新原提示，避免重复叠放。
     toast.error({
       id: `api-error:${description}`,
-      title: "请求失败",
-      description,
+      description: `请求失败,${description}`,
     });
     throw error;
   }

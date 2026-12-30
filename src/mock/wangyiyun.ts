@@ -41,4 +41,16 @@ export const wangyiyun_category = [
     id: 5059633707,
     name: "摇滚榜",
   },
+  {
+    id: 9651277674,
+    name: "AI歌曲榜",
+  },
+  {
+    id: 12225155968,
+    name: "R&B榜",
+  },
+  {
+    id: 6886768100,
+    name: "慢摇DJ榜",
+  },
 ];

@@ -18,8 +18,8 @@ export function CategoryWangyiyun(props: CategoryWangyiyunProps) {
 
   return (
     <div className="flex gap-2 flex-wrap">
-      <span className="flex shrink-0 py-0.5">榜单分类: </span>
-      <div className="flex-1 gap-1 flex flex-wrap">
+      <span className="flex shrink-0 py-0.5">网易云榜: </span>
+      <div className="flex-1 gap-2 flex flex-wrap">
         {wangyiyun_category.map((item) => {
           const { id, name } = item;
           return (

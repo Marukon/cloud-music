@@ -10,6 +10,7 @@ import {
 import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { VirtualizerMusicList } from "../VirtualizerMusicList";
 import { useState } from "react";
+import { toast } from "@/utils/toast";
 
 export function PlayList() {
   const [activePlayListKey, setActivePlayListKey] = useState<PlayListKeyType>(
@@ -57,6 +58,9 @@ export function PlayList() {
     } else if (activePlayListKey === PLAY_LIST_KEY.DEFAULT) {
       clearSongs();
     }
+    toast.success({
+      description: `列表已清空~`,
+    });
   };
 
   return (

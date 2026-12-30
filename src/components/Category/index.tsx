@@ -28,7 +28,7 @@ export function Category(props: CategoryProps) {
       <CategoryWangyiyun onSelectCategory={handleSelectCategory} />
       <div className="flex gap-2  flex-wrap">
         <span className="flex shrink-0 py-0.5">歌曲类型: </span>
-        <div className="flex-1 gap-1 flex flex-wrap">
+        <div className="flex-1 gap-2 flex flex-wrap">
           {kugouSingerData.enu_list.types.map((item) => {
             const { value, key } = item;
             return (
@@ -50,7 +50,7 @@ export function Category(props: CategoryProps) {
       </div>
       <div className="flex gap-2   flex-wrap">
         <span className="flex shrink-0 py-0.5">歌手类型: </span>
-        <div className="flex-1 gap-1 flex flex-wrap">
+        <div className="flex-1 gap-2 flex flex-wrap">
           {kugouSingerData.enu_list.sextypes.map((item) => {
             const { value, key } = item;
             return (

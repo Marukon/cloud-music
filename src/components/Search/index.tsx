@@ -57,7 +57,18 @@ export function SearchMusic(props: SearchMusicProps) {
       inputRef.current?.value.trim() ||
       (pendingKeyword.current ?? visibleSuggestion);
     pendingKeyword.current = null;
-    if (keyword) onSearch?.({ keyword });
+    if (!keyword) return;
+
+    const form = e.currentTarget;
+    const focusedElement = form.ownerDocument.activeElement;
+    if (
+      focusedElement instanceof HTMLElement &&
+      form.contains(focusedElement)
+    ) {
+      focusedElement.blur();
+    }
+
+    onSearch?.({ keyword });
   };
 
   return (
