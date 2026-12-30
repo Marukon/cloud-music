@@ -15,7 +15,6 @@ import {
   ArrowDownFromLine,
   Download,
   Ellipsis,
-  EllipsisVertical,
   Heart,
   Pause,
   Play,
