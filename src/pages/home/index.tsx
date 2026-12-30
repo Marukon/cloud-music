@@ -21,14 +21,14 @@ import { PlayerTabIcon } from "@/components/PlayerTabIcon";
 import type { CategoryItem } from "@/components/Category/Wangyiyun";
 import { getPlaylist, searchMusic } from "@/apis/music";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { gequbao_wangyiyun } from "@/mock/gequbao";
+import { wangyiyun_category } from "@/mock/wangyiyun";
 import { MEDIAR_ESOURCE, type MediaResource } from "@/constant";
 
 function getSearchQueryKey(keyword: string) {
   return ["searchMusic", keyword];
 }
 
-const initialId = gequbao_wangyiyun[0]?.id;
+const initialId = wangyiyun_category[0]?.id;
 export function Home() {
   const [musicList, setMusicList] = useState<Song[]>([]);
   const queryClient = useQueryClient();

@@ -11,7 +11,7 @@ import { parseFileSize } from "@/utils";
 
 const API_BASE_URL = "https://api.qqmp3.vip";
 
-const proxyBaseUrl = "https://cors.tools";
+export const proxyBaseUrl = "https://cors.tools";
 
 export async function searchMusicByQqmp3(
   params: SearchMusicRequest,

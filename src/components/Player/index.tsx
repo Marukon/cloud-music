@@ -148,14 +148,31 @@ export function Player() {
     const toastId = toast.loading({
       description: "正在获取下载信息...",
     });
-    await downloadMusicById({ id: id as number, name, artist, media_resource });
-    toast.close(toastId);
+    try {
+      await downloadMusicById({
+        id: id as number,
+        name,
+        artist,
+        media_resource,
+      });
+    } catch (error) {
+      console.error("下载歌曲失败", error);
+      toast.error({
+        description: "下载歌曲失败",
+      });
+    } finally {
+      toast.close(toastId);
+    }
   });
 
   const handleDownloadLyrics = useLockFn(async () => {
     const { name = "", artist = "", lyrics } = playingSong ?? {};
     if (lyrics) {
       downloadLyrics(lyrics as string, (name + "-" + artist) as string);
+    } else {
+      toast.error({
+        description: "下载歌词失败",
+      });
     }
   });
 

@@ -20,7 +20,10 @@ export function Lyrics() {
       controllerRef.current = null;
       return;
     }
-
+    window.scrollTo({
+      top: 0,
+      behavior: "instant",
+    });
     const controller = new LyricsController({
       audio: amplitudeAdapter.getAudio(),
       container,

@@ -1,55 +1,8 @@
-// const MIME_EXTENSIONS: Record<string, string> = {
-//   "audio/mpeg": "mp3",
-//   "audio/mp3": "mp3",
-//   "audio/flac": "flac",
-//   "audio/wav": "wav",
-//   "audio/x-wav": "wav",
-//   "audio/aac": "aac",
-//   "audio/mp4": "m4a",
-//   "audio/x-m4a": "m4a",
-//   "audio/ogg": "ogg",
-//   "audio/opus": "opus",
-//   "audio/aiff": "aiff",
-//   "audio/x-aiff": "aiff",
-// };
-
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { getMusicLyrics, getMusicUrl } from "../apis/music";
-import { QUALITY } from "../constant";
+import { MEDIAR_ESOURCE, QUALITY } from "../constant";
+import { proxyBaseUrl } from "@/apis/qqmp3";
 
-// export async function downloadMusic(url: string, songName: string) {
-//   const response = await fetch(url);
-
-//   if (!response.ok) {
-//     throw new Error("音乐下载失败");
-//   }
-
-//   const blob = await response.blob();
-
-//   // 获取音频 MIME 类型
-//   const mime = (response.headers.get("content-type") || blob.type || "")
-//     .split(";")[0]?.trim() ?? ""
-//     .trim()
-//     .toLowerCase();
-
-//   // 自动识别扩展名
-//   const extension = MIME_EXTENSIONS[mime] || "audio";
-
-//   // 清理文件名中的非法字符
-//   const filename = songName.replace(/[\\/:*?"<>|]/g, "_").trim();
-
-//   const blobUrl = URL.createObjectURL(blob);
-
-//   const link = document.createElement("a");
-//   link.href = blobUrl;
-//   link.download = `${filename}.${extension}`;
-
-//   document.body.appendChild(link);
-//   link.click();
-//   link.remove();
-
-//   setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-// }
 async function detectAudioFormat(blob: Blob) {
   const buffer = await blob.slice(0, 12).arrayBuffer();
   const bytes = new Uint8Array(buffer);
@@ -135,9 +88,12 @@ export async function downloadMusicById(params: {
     quality: usePlayerStore.getState().quality ?? QUALITY.exhigh,
     media_resource
   });
-  const { url } = data ?? {};
+  let { url } = data ?? {};
   if (url) {
     const songName = `${name} - ${artist}`;
+    if(media_resource === MEDIAR_ESOURCE.QQMP3){
+      url = `${proxyBaseUrl}/proxy?url=${encodeURIComponent(url)}`;
+    }
     await downloadMusic(url, songName);
   }
 }

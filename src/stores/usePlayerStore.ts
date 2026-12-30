@@ -15,6 +15,7 @@ import { getMusicLyrics, getMusicUrl } from "../apis/music";
 import { usePlayeListStore } from "./usePlayListStore";
 import { MAX_CACHED_SONGS } from "../constant/config";
 import { isMobileDevice } from "@/utils";
+import { toast } from "@/utils/toast";
 
 type TrackChangeReason = "manual" | "ended";
 
@@ -97,6 +98,9 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
         : (song.url ?? cachedSong?.url);
       const cachedLyrics = song.lyrics || cachedSong?.lyrics;
       let musicDetailsLyrics = cachedLyrics;
+      const toastId = toast.loading({
+        description: "正在获取播放信息...",
+      });
       let [lyrics, url] = await Promise.all([
         cachedLyrics ||
           getMusicLyrics({ id: Number(id) }).then(
@@ -115,7 +119,9 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
               }
               return result.data?.url ?? "";
             }),
-      ]);
+      ]).finally(() => {
+        toast.close(toastId);
+      });
       if (pendingPlayback !== request || !url) return;
       if (lyrics && musicDetailsLyrics) {
         lyrics = musicDetailsLyrics;

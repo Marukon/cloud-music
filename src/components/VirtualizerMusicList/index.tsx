@@ -1,5 +1,5 @@
 import { MoreMenu, type MenuItem } from "@/baseUi/MoreMenu";
-import { PLAY_LIST_KEY, type PlayListKeyType } from "@/constant";
+import { MEDIAR_ESOURCE, PLAY_LIST_KEY, type PlayListKeyType } from "@/constant";
 import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { cn } from "@/utils/cn";
@@ -15,6 +15,7 @@ import {
   ArrowDownFromLine,
   Download,
   Ellipsis,
+  EllipsisVertical,
   Heart,
   Pause,
   Play,
@@ -29,6 +30,8 @@ import {
   useRef,
 } from "react";
 import { toast } from "@/utils/toast";
+import { KuwoMusicIcon } from "../KuwoIcon";
+import { WangyiMusicIcon } from "../WangyiIcon";
 
 const SONG_ROW_HEIGHT = 32;
 const SONG_ROW_GAP = 8;
@@ -106,8 +109,16 @@ export function VirtualizerMusicList({
       const toastId = toast.loading({
         description: "正在获取下载信息...",
       });
-      await downloadMusicById({ id, name, artist, media_resource });
-      toast.close(toastId);
+      try {
+        await downloadMusicById({ id, name, artist, media_resource });
+      } catch (error) {
+        console.error("下载歌曲失败", error);
+        toast.error({
+          description: "下载歌曲失败",
+        });
+      } finally {
+        toast.close(toastId);
+      }
     },
   );
   const handleDownloadLyrics = useLockFn(
@@ -119,8 +130,16 @@ export function VirtualizerMusicList({
       const toastId = toast.loading({
         description: "正在获取下载信息...",
       });
-      await downloadLyricsById({ id, name, artist });
-      toast.close(toastId);
+      try {
+        await downloadLyricsById({ id, name, artist });
+      } catch (error) {
+        console.error("下载歌词失败", error);
+        toast.error({
+          description: "下载歌词失败",
+        });
+      } finally {
+        toast.close(toastId);
+      }
     },
   );
 
@@ -147,7 +166,7 @@ export function VirtualizerMusicList({
             const song = songs[index];
             if (!song) return null;
 
-            const { id, name, artist } = song;
+            const { id, name, artist, media_resource = MEDIAR_ESOURCE.PUDUODUO } = song;
             const isFavorite = favoriteSongIds.has(id);
             const isActive = playSongId === id;
             const isPlayingSong = isActive && isPlaying;
@@ -198,22 +217,22 @@ export function VirtualizerMusicList({
                 aria-setsize={songs.length}
                 style={{ top: start, height: size }}
                 className={cn(
-                  "absolute inset-x-0 flex items-center justify-between gap-2 px-1 py-1 hover:bg-[#FFF]/10 rounded-[4px] cursor-pointer group/music-item",
+                  "absolute inset-x-0 flex items-center justify-between gap-1.5 px-1.5 py-1 hover:bg-[#FFF]/10 rounded-[4px] cursor-pointer group/music-item",
                   isActive && "bg-[#FFF]/10",
                 )}
                 onDoubleClick={() => onPlaySong(song)}
               >
                 {isPlayingSong ? (
-                  <PlayingIcon className="group-hover/music-item:hidden! w-[20px] h-[20px]" />
+                  <PlayingIcon className="group-hover/music-item:hidden! min-w-[20px] h-[20px]" />
                 ) : (
-                  <span className="flex items-center justify-center shrink-0 group-hover/music-item:hidden w-[20px] h-[20px]">
+                  <span className="flex items-center shrink-0 group-hover/music-item:hidden min-w-[18px] h-[18px]">
                     {index + 1}
                   </span>
                 )}
                 <button
                   type="button"
-                  className="shrink-0 px-1! py-0.5! rounded-[4px] cursor-pointer group-hover/music-item:block hidden w-[20px] h-[20px] hover:opacity-80"
-                  aria-label={isPlayingSong ? "暂停" : "播放"}
+                  className="shrink-0 px-1! py-0.5! rounded-[4px] cursor-pointer group-hover/music-item:block hidden w-[18px] h-[18px] hover:opacity-80"
+                  title={isPlayingSong ? "暂停" : "播放"}
                   onClick={() => onPlaySong(song)}
                 >
                   {isPlayingSong ? (
@@ -222,9 +241,12 @@ export function VirtualizerMusicList({
                     <Play fill="#A99AA1" size={14} strokeWidth={2} />
                   )}
                 </button>
+               
                 <span className="flex-1 min-w-0 truncate" title={songTitle}>
                   {songTitle}
                 </span>
+                {media_resource ===  MEDIAR_ESOURCE.QQMP3 && <KuwoMusicIcon size={18} backgroundColor="transparent" primaryColor="#a99aa1" noteColor="#a99aa1"/>}
+                {media_resource ===  MEDIAR_ESOURCE.PUDUODUO && <WangyiMusicIcon size={16} fill="#a99aa1"/>}
                 <MoreMenu
                   placement="bottom-end"
                   items={customizeMenuItems?.(song, menuItems) ?? menuItems}
