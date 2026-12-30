@@ -3,7 +3,11 @@ import { PLAY_LIST_KEY, type PlayListKeyType } from "@/constant";
 import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { cn } from "@/utils/cn";
-import { downloadLyricsById, downloadMusicById } from "@/utils/download";
+import {
+  downloadLyrics,
+  downloadLyricsById,
+  downloadMusicById,
+} from "@/utils/download";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useLockFn } from "ahooks";
 import type { Song } from "amplitudejs";
@@ -98,16 +102,20 @@ export function VirtualizerMusicList({
   }, [activeSongIndex, playSongId, virtualizer]);
 
   const handleDownloadMusic = useLockFn(
-    async ({ id, name = "", artist = "" }: Song) => {
+    async ({ id, name = "", artist = "", media_resource = "" }: Song) => {
       const toastId = toast.loading({
         description: "正在获取下载信息...",
       });
-      await downloadMusicById({ id, name, artist });
+      await downloadMusicById({ id, name, artist, media_resource });
       toast.close(toastId);
     },
   );
   const handleDownloadLyrics = useLockFn(
-    async ({ id, name = "", artist = "" }: Song) => {
+    async ({ id, name = "", artist = "", lyrics = "" }: Song) => {
+      if (lyrics) {
+        downloadLyrics(lyrics as string, (name + "-" + artist) as string);
+        return;
+      }
       const toastId = toast.loading({
         description: "正在获取下载信息...",
       });

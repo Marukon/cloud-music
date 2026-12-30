@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Player } from "@/components/Player";
 import { MusicList } from "@/components/MusicList";
 import { Category } from "@/components/Category";
-import { SearchMusic } from "@/components/Search";
+import { SearchMusic, type SearchResultItem } from "@/components/Search";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import type { Song } from "amplitudejs";
 import { toast } from "@/utils/toast";
@@ -16,14 +16,25 @@ import {
   useBottomTabsStore,
   type TabKeys,
 } from "@/stores/useBottomTabsStore";
-import { useResponsive } from "ahooks";
+import { useLockFn, useResponsive } from "ahooks";
 import { PlayerTabIcon } from "@/components/PlayerTabIcon";
+import type { CategoryItem } from "@/components/Category/Wangyiyun";
+import { getPlaylist, searchMusic } from "@/apis/music";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { gequbao_wangyiyun } from "@/mock/gequbao";
+import { MEDIAR_ESOURCE, type MediaResource } from "@/constant";
+
+function getSearchQueryKey(keyword: string) {
+  return ["searchMusic", keyword];
+}
+
+const initialId = gequbao_wangyiyun[0]?.id;
 export function Home() {
-  const [categoryName, setCategoryName] = useState<string>("");
   const [musicList, setMusicList] = useState<Song[]>([]);
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const { xl } = useResponsive();
-
+  const [categoryId, setCategoryId] = useState<number>(initialId);
   const { activeTab, setActiveTab } = useBottomTabsStore(
     useShallow((state) => {
       return {
@@ -32,6 +43,18 @@ export function Home() {
       };
     }),
   );
+
+  const { data: categoryMusicList, isLoading: isCategoryMusicListLoading } =
+    useQuery({
+      queryKey: ["categoryMusicList" + categoryId],
+      queryFn: async () => {
+        const { data } = await getPlaylist({ id: categoryId as number });
+        const { list = [] } = data ?? {};
+        return list as Song[];
+      },
+      enabled: !!categoryId,
+      staleTime: 1000 * 60 * 60, // 60 分钟,
+    });
 
   const { addSongs, playSong, isPlaying } = usePlayerStore(
     useShallow((state) => {
@@ -49,40 +72,69 @@ export function Home() {
       description: `${addibleSongsCount}首歌曲已添加到播放列表`,
     });
   };
-  const handleSearchComplete = (list: Song[]) => {
-    setLoading(false);
-    setMusicList(list);
-  };
 
   const handlePlayMusic = (music: Song) => {
     playSong(music);
   };
-  const handleSearchStart = () => {
-    setLoading(true);
-    setActiveTab(TAB_KEY.musicList);
-  };
 
-  const handleSelectCategory = (categoryName: string) => {
-    setCategoryName(categoryName);
+  const handleSelectCategory = (item: CategoryItem) => {
+    const { id } = item;
     setActiveTab(TAB_KEY.musicList);
+    setCategoryId(id);
   };
 
   const handleLogoClick = () => {
     toast.success({
       description: `欢迎光临云音乐~`,
     });
-    window.open("https://github.com/kian-ruan/cloud-music", "_blank");
   };
 
   const handleChangeTab = (tab: TabKeys) => {
     setActiveTab(tab);
   };
 
+  const handleSearch = useLockFn(
+    async (item: SearchResultItem & { resource_scope: MediaResource[] }) => {
+      const { keyword, resource_scope } = item;
+      setActiveTab(TAB_KEY.musicList);
+      setLoading(true);
+      try {
+        const result = await queryClient.query({
+          queryKey: getSearchQueryKey(keyword),
+          queryFn: () => {
+            return searchMusic({ word: keyword, resource_scope });
+          },
+          staleTime: 1000 * 60 * 60, // 60 分钟,
+        });
+        const { songs = [] } = result?.data ?? {};
+        setMusicList(songs as Song[]);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    },
+  );
+
   useEffect(() => {
     if (xl) {
       setActiveTab(TAB_KEY.musicList);
     }
   }, [xl]);
+
+  useEffect(() => {
+    if (categoryMusicList) {
+      setMusicList(categoryMusicList as Song[]);
+    }
+  }, [categoryMusicList]);
+
+  useEffect(() => {
+    if (isCategoryMusicListLoading) {
+      setLoading(true);
+    } else {
+      setLoading(false);
+    }
+  }, [isCategoryMusicListLoading]);
   return (
     <div className="main-container flex flex-col gap-4 bg-[#FFF]/16 backdrop-blur-xs relative">
       {activeTab === TAB_KEY.musicList && (
@@ -102,9 +154,13 @@ export function Home() {
             <span>云音乐</span>
           </div>
           <SearchMusic
-            keyword={categoryName}
-            onSearchComplete={handleSearchComplete}
-            onSearchStart={handleSearchStart}
+            onSearch={(item) => {
+              const { keyword } = item;
+              handleSearch({
+                keyword: keyword,
+                resource_scope: [MEDIAR_ESOURCE.PUDUODUO, MEDIAR_ESOURCE.QQMP3],
+              });
+            }}
           />
         </div>
       )}
@@ -117,8 +173,13 @@ export function Home() {
         >
           <Category
             onSelectCategory={handleSelectCategory}
-            onSearchComplete={handleSearchComplete}
-            onSearchStart={handleSearchStart}
+            onSearch={(item) => {
+              const { name } = item;
+              handleSearch({
+                keyword: name,
+                resource_scope: [MEDIAR_ESOURCE.PUDUODUO],
+              });
+            }}
           />
         </div>
         <div

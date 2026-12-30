@@ -4,6 +4,7 @@ import {
   PLAY_LIST_KEY,
   PLAY_MODE,
   QUALITY,
+  type MediaResource,
   type PlayListKeyType,
   type PlayModeType,
   type QualityType,
@@ -85,7 +86,7 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
     const forceRefreshUrl = options?.forceRefreshUrl ?? false;
 
     try {
-      const { id } = song;
+      const { id, media_resource } = song;
       const playListStore = usePlayeListStore.getState();
       const cachedSong =
         get().songs.find((item) => item.id === id) ??
@@ -95,20 +96,30 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
         ? undefined
         : (song.url ?? cachedSong?.url);
       const cachedLyrics = song.lyrics || cachedSong?.lyrics;
-
-      const [lyrics, url] = await Promise.all([
+      let musicDetailsLyrics = cachedLyrics;
+      let [lyrics, url] = await Promise.all([
         cachedLyrics ||
           getMusicLyrics({ id: Number(id) }).then(
             (result) => result.data?.lyric ?? "",
           ),
         cachedUrl
           ? Promise.resolve(cachedUrl)
-          : getMusicUrl({ id: Number(id), quality: get().quality }).then(
-              (result) => result.data?.url ?? "",
-            ),
+          : getMusicUrl({
+              id: Number(id),
+              quality: get().quality,
+              media_resource: media_resource as MediaResource,
+            }).then((result) => {
+              // 从歌曲详情中获取歌词
+              if (!musicDetailsLyrics) {
+                musicDetailsLyrics = result.data?.lyrics ?? "";
+              }
+              return result.data?.url ?? "";
+            }),
       ]);
       if (pendingPlayback !== request || !url) return;
-
+      if (lyrics && musicDetailsLyrics) {
+        lyrics = musicDetailsLyrics;
+      }
       const playingSong = { ...song, url, lyrics };
       await amplitudeAdapter.playNow(playingSong);
       loadedSongId = id;
@@ -234,7 +245,8 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
     retryPlayingSong: async () => {
       const { playingSong, playingPlaylistKey } = get();
       const now = Date.now();
-      if (!playingSong || pendingPlayback || now - lastUrlRetryAt < 3000) return;
+      if (!playingSong || pendingPlayback || now - lastUrlRetryAt < 3000)
+        return;
       lastUrlRetryAt = now;
       await startPlayback(
         { ...playingSong, url: undefined },

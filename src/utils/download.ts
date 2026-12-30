@@ -127,11 +127,13 @@ export async function downloadMusicById(params: {
   id: number;
   name: string;
   artist: string;
+  media_resource: string;
 }) {
-  const { id, name, artist } = params;
+  const { id, name, artist, media_resource } = params;
   const { data } = await getMusicUrl({
     id,
     quality: usePlayerStore.getState().quality ?? QUALITY.exhigh,
+    media_resource
   });
   const { url } = data ?? {};
   if (url) {

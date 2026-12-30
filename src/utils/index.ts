@@ -1,5 +1,6 @@
-import { MediaSource, type Song } from "amplitudejs";
+import { type Song } from "amplitudejs";
 import type { MusicItem } from "../apis/types";
+import { MEDIAR_ESOURCE } from "@/constant";
 
 export function musicToSong(music: MusicItem): Song {
   const { album, artists, id, picUrl, name, duration } = music;
@@ -11,7 +12,7 @@ export function musicToSong(music: MusicItem): Song {
     cover_art_url: picUrl,
     id,
     duration,
-    mediaSource: MediaSource.QQMP3,
+    media_resource: MEDIAR_ESOURCE.PUDUODUO,
   };
 }
 
@@ -22,4 +23,42 @@ export function isMobileDevice() {
 
   return /Android|iPhone|iPod|Mobile|HarmonyOS|HMOS/i.test(ua)
     || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+
+export function parseFileSize(size: string): number {
+  const match = size.trim().match(/^([\d.]+)\s*(B|KB|MB|GB|TB)$/i);
+
+  if (!match) {
+    throw new Error(`Invalid file size: ${size}`);
+  }
+
+  const value = Number(match[1]);
+  const unit = match[2].toUpperCase();
+
+  const units: Record<string, number> = {
+    B: 1,
+    KB: 1024,
+    MB: 1024 ** 2,
+    GB: 1024 ** 3,
+    TB: 1024 ** 4,
+  };
+
+  return Math.round(value * units[unit]);
+}
+
+export function mergeArrays(arr1: any[], arr2: any[]) {
+  const result = [];
+  if(arr1.length === 0){
+    return arr2;
+  }
+  if(arr2.length === 0){
+    return arr1;
+  }
+  for (let i = 0; i < Math.max(arr1.length, arr2.length); i++) {
+    if (i < arr1.length) result.push(arr1[i]);
+    if (i < arr2.length) result.push(arr2[i]);
+  }
+
+  return result;
 }

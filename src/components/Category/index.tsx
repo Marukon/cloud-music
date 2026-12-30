@@ -1,43 +1,46 @@
 import { kugouSingerData } from "@/mock/kugouSinger";
-import { CategoryWangyiyun } from "./Wangyiyun";
-import type { Song } from "amplitudejs";
+import { CategoryWangyiyun, type CategoryItem } from "./Wangyiyun";
 import { useState } from "react";
 import "./style.css";
 
 type CategoryProps = {
-  onSelectCategory: (singername: string) => void;
-  onSearchStart: () => void;
-  onSearchComplete: (list: Song[]) => void;
+  onSelectCategory: (item: CategoryItem) => void;
+  onSearch?: (item: CategoryItem) => void;
 };
 
 const initialSingerList = kugouSingerData.info[0]?.singer ?? [];
 
 export function Category(props: CategoryProps) {
-  const { onSelectCategory, onSearchComplete, onSearchStart } = props;
+  const { onSelectCategory, onSearch } = props;
   const [singerList, setSingerList] = useState<any[]>(initialSingerList);
   const showSinger = (singer: any) => {
     setSingerList(singer.singer);
   };
-  const handleSearch = (keyword: string) => {
-    onSelectCategory?.(keyword);
+  const handleSelectCategory = (item: CategoryItem) => {
+    onSelectCategory?.(item);
+  };
+
+  const handleSearch = (item: CategoryItem) => {
+    onSearch?.(item);
   };
   return (
     <div className="flex flex-col gap-3 h-full category-list-wrap">
-      <CategoryWangyiyun
-        onSearchComplete={onSearchComplete}
-        onSearchStart={onSearchStart}
-        onSelectCategory={onSelectCategory}
-      />
+      <CategoryWangyiyun onSelectCategory={handleSelectCategory} />
       <div className="flex gap-2  flex-wrap">
         <span className="flex shrink-0 py-0.5">歌曲类型: </span>
         <div className="flex-1 gap-1 flex flex-wrap">
           {kugouSingerData.enu_list.types.map((item) => {
-            const { value } = item;
+            const { value, key } = item;
             return (
               <button
                 className="shrink-0 cursor-pointer category-button"
-                key={value}
-                onClick={() => handleSearch(value)}
+                key={key}
+                onClick={() =>
+                  handleSearch({
+                    id: key,
+                    name: value,
+                  })
+                }
               >
                 {value}
               </button>
@@ -49,12 +52,17 @@ export function Category(props: CategoryProps) {
         <span className="flex shrink-0 py-0.5">歌手类型: </span>
         <div className="flex-1 gap-1 flex flex-wrap">
           {kugouSingerData.enu_list.sextypes.map((item) => {
-            const { value } = item;
+            const { value, key } = item;
             return (
               <button
                 className="shrink-0 cursor-pointe category-button"
-                key={value}
-                onClick={() => handleSearch(value)}
+                key={key}
+                onClick={() =>
+                  handleSearch({
+                    id: key,
+                    name: value,
+                  })
+                }
               >
                 {value}
               </button>
@@ -87,7 +95,12 @@ export function Category(props: CategoryProps) {
             <div
               className="flex flex-col items-center gap-1 cursor-pointer w-15 p-1 hover:bg-white/10 max-w-[50px] overflow-hidden rounded-sm group/song-item shrink-0 text-[12px]"
               key={singerid}
-              onClick={() => handleSearch(singername)}
+              onClick={() =>
+                handleSearch({
+                  id: singerid,
+                  name: singername,
+                })
+              }
               title={singername}
             >
               <img

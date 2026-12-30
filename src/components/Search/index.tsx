@@ -1,29 +1,17 @@
-import { searchMusic } from "@/apis/music";
-import { useQuery } from "@tanstack/react-query";
-import type { Song } from "amplitudejs";
 import { Search } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
-type SearchMusicProps = {
-  onSearchComplete: (musics: Song[]) => void;
-  onSearchStart: () => void;
+export type SearchResultItem = {
   keyword: string;
 };
 
+type SearchMusicProps = {
+  onSearch?: (item: SearchResultItem) => void;
+};
+
 export function SearchMusic(props: SearchMusicProps) {
-  const { keyword, onSearchComplete, onSearchStart } = props;
-  const [searchWord, setSearchWord] = useState("");
+  const { onSearch } = props;
   const inputRef = useRef<HTMLInputElement>(null);
-  const { data, isFetching } = useQuery({
-    queryKey: ["searchMusic", searchWord],
-    queryFn: async () => {
-      const { data } = await searchMusic({ word: searchWord });
-      const { songs } = data ?? {};
-      return songs as Song[];
-    },
-    enabled: !!searchWord,
-    staleTime: 1000 * 60 * 60, // 60 分钟,
-  });
 
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,26 +19,10 @@ export function SearchMusic(props: SearchMusicProps) {
     if (!inputValue) {
       return;
     }
-    setSearchWord(inputValue);
+    onSearch?.({
+      keyword: inputValue,
+    });
   };
-
-  useEffect(() => {
-    if (data) {
-      onSearchComplete?.(data as Song[]);
-    }
-  }, [data]);
-
-  useEffect(() => {
-    if (isFetching) {
-      onSearchStart?.();
-    }
-  }, [isFetching]);
-
-  useEffect(() => {
-    if (keyword) {
-      setSearchWord(keyword);
-    }
-  }, [keyword]);
 
   return (
     <form

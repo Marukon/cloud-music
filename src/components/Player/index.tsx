@@ -79,7 +79,6 @@ export function Player() {
     (item) => item.value === quality,
   )?.label;
 
-
   const { isFavoriteSong, toggleFavoriteSong } = usePlayeListStore(
     useShallow((state) => {
       return {
@@ -125,7 +124,10 @@ export function Player() {
   };
 
   const handleQualityChange = (quality: QualityType) => {
-    if(([QUALITY.exhigh, QUALITY.lossless] as QualityType[]).includes(quality) && isMobileDevice()){
+    if (
+      ([QUALITY.exhigh, QUALITY.lossless] as QualityType[]).includes(quality) &&
+      isMobileDevice()
+    ) {
       const label = QUALITY_OPTIONS.find(
         (item) => item.value === quality,
       )?.label;
@@ -137,11 +139,16 @@ export function Player() {
   };
 
   const handleDownloadMusic = useLockFn(async () => {
-    const { name = "", artist = "", id } = playingSong ?? {};
+    const {
+      name = "",
+      artist = "",
+      id,
+      media_resource = "",
+    } = playingSong ?? {};
     const toastId = toast.loading({
       description: "正在获取下载信息...",
     });
-    await downloadMusicById({ id: id as number, name, artist });
+    await downloadMusicById({ id: id as number, name, artist, media_resource });
     toast.close(toastId);
   });
 

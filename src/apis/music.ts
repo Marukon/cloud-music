@@ -1,88 +1,80 @@
 import type { Song } from "amplitudejs";
-import { musicToSong } from "../utils";
-import { getJson, type ApiResponse } from "./core";
+import { mergeArrays, musicToSong } from "../utils";
+import { type ApiResponse } from "./core";
 import type {
   GetMusicLyricsRequest,
-  GetMusicLyricsResponse,
   GetMusicUrlRequest,
-  GetMusicUrlResponse,
   GetPlaylistRequest,
   GetPlaylistResponse,
   SearchMusicRequest,
   SearchMusicResponse,
 } from "./types";
-import { searchQqmp3Music } from "./qqmp3";
+import { getMusicUrlByQqmp3, searchMusicByQqmp3 } from "./qqmp3";
+import { MEDIAR_ESOURCE } from "@/constant";
+import {
+  getMusicLyricsByPuduoduo,
+  getMusicUrlByPuduoduo,
+  getPlaylistByPuduoduo,
+  searchMusicByPuduoduo,
+} from "./puduoduo";
 
 // 搜素列表
 export async function searchMusic(
   data: SearchMusicRequest,
 ): Promise<ApiResponse<SearchMusicResponse<Song>>> {
-  const results = await Promise.allSettled([
-    getJson<SearchMusicResponse>("/api.php", {
-      params: {
-        act: "searchmusic",
-        limit: 100,
-        ...data,
-      },
-    }).then((res) => {
+  const { resource_scope = [], ...restData } = data;
+  const [wangyiyunResult, qqmp3Result] = await Promise.allSettled([
+    searchMusicByPuduoduo(restData).then((res) => {
       return res.data.songs.map(musicToSong);
     }),
-    searchQqmp3Music(data).then((res) => {
-      return res.data.songs;
-    }),
+    resource_scope.includes(MEDIAR_ESOURCE.QQMP3) &&
+      searchMusicByQqmp3(data).then((res) => {
+        return res.data.songs;
+      }),
   ]);
+
+  let arr1: Song[] = [];
+  let arr2: Song[] = [];
+  if (wangyiyunResult.status === "fulfilled") {
+    arr1 = wangyiyunResult.value;
+  }
+  if (qqmp3Result.status === "fulfilled") {
+    arr2 = qqmp3Result.value || [];
+  }
+  const allSongs = mergeArrays(arr1, arr2);
+
   const response: ApiResponse<SearchMusicResponse<Song>> = {
     code: 200,
     data: {
-      songs: [],
+      songs: allSongs,
     },
   };
-  results.forEach((result) => {
-    if (result.status === "fulfilled") {
-      response.data.songs = response.data.songs.concat(result.value);
-      console.log("请求成功:", result.value);
-    } else {
-      console.log("请求失败:", result.reason);
-    }
-  });
   return response;
 }
 
 // 获取播放url
 export function getMusicUrl(data: GetMusicUrlRequest) {
-  return getJson<GetMusicUrlResponse>("/api.php", {
-    params: {
-      act: "musicurl",
-      ...data,
-    },
-  });
+  const { media_resource } = data;
+  if (media_resource === MEDIAR_ESOURCE.QQMP3) {
+    return getMusicUrlByQqmp3(data);
+  }
+  return getMusicUrlByPuduoduo(data);
 }
 
-// 获取网易云榜单列表
+// 获取榜单列表
 export async function getPlaylist(
   data: GetPlaylistRequest,
 ): Promise<ApiResponse<GetPlaylistResponse<Song>>> {
-  const response = await getJson<GetPlaylistResponse>("/api.php", {
-    params: {
-      act: "playlist",
-      ...data,
-    },
-  });
-  const { data: playlistData, ...rest } = response;
-  return {
-    ...rest,
+  const songs = await getPlaylistByPuduoduo(data);
+  const response = {
+    code: 200,
     data: {
-      ...response.data,
-      tracks: playlistData?.tracks.map(musicToSong) ?? ([] as Song[]),
+      list: songs,
     },
   };
+  return response;
 }
 
 export function getMusicLyrics(data: GetMusicLyricsRequest) {
-  return getJson<GetMusicLyricsResponse>("/api.php", {
-    params: {
-      act: "lyric",
-      ...data,
-    },
-  });
+  return getMusicLyricsByPuduoduo(data);
 }

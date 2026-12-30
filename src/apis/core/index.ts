@@ -1,6 +1,5 @@
 import { toast } from "@/utils/toast";
 
-const API_BASE_URL = "https://puduoduo.top";
 
 type ApiMethod = "GET" | "POST";
 type ResponseType = "json" | "text";
@@ -8,12 +7,12 @@ type BodyType = "json" | "form";
 
 interface ApiRequest {
   path: string;
+  baseUrl: string;
   method?: ApiMethod;
   params?: Record<string, string | number | boolean>;
   data?: Record<string, unknown>;
   bodyType?: BodyType;
   responseType?: ResponseType;
-  baseUrl?: string;
 }
 
 export type ApiResponse<T = unknown> = {
@@ -26,14 +25,14 @@ export type ApiResponse<T = unknown> = {
 export function buildUrl(data: {
   path: string;
   params?: ApiRequest["params"];
-  baseUrl?: string;
+  baseUrl: string;
 }): string {
   const { path, params, baseUrl } = data;
-  const url = new URL(path, baseUrl || API_BASE_URL);
+  const url = new URL(path, baseUrl);
 
-  // if (url.origin !== API_BASE_URL) {
-  //   throw new Error("Invalid API URL");
-  // }
+  if (!baseUrl) {
+    throw new Error("Invalid API URL");
+  }
 
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
@@ -54,8 +53,7 @@ export async function requestApi<T = unknown>(config: ApiRequest): Promise<T> {
     responseType = "json",
     baseUrl,
   } = config;
-  const url = buildUrl({ path, params, baseUrl });
-  console.log('rjq config',config, url)
+  const url = buildUrl({ path, params, baseUrl: baseUrl });
 
   const headers: Record<string, string> = {};
 
@@ -135,7 +133,7 @@ async function sendRequest<T>(payload: ApiRequest): Promise<ApiResponse<T>> {
 // GET JSON
 export function getJson<T = unknown>(
   path: string,
-  options?: Omit<ApiRequest, "path">,
+  options: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
@@ -146,9 +144,9 @@ export function getJson<T = unknown>(
 }
 
 // POST JSON
-export function post<T = unknown>(
+export function postJson<T = unknown>(
   path: string,
-  options?: Omit<ApiRequest, "path">,
+  options: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
@@ -162,7 +160,7 @@ export function post<T = unknown>(
 // POST Form
 export function postForm<T = unknown>(
   path: string,
-  options?: Omit<ApiRequest, "path">,
+  options: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
