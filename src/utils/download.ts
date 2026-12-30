@@ -1,7 +1,6 @@
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { getMusicLyrics, getMusicUrl } from "../apis/music";
 import { MEDIAR_ESOURCE, QUALITY } from "../constant";
-import { proxyBaseUrl } from "@/apis/qqmp3";
 
 async function detectAudioFormat(blob: Blob) {
   const buffer = await blob.slice(0, 12).arrayBuffer();
@@ -86,13 +85,16 @@ export async function downloadMusicById(params: {
   const { data } = await getMusicUrl({
     id,
     quality: usePlayerStore.getState().quality ?? QUALITY.exhigh,
-    media_resource
+    media_resource,
   });
   let { url } = data ?? {};
   if (url) {
     const songName = `${name} - ${artist}`;
-    if(media_resource === MEDIAR_ESOURCE.QQMP3){
-      url = `${proxyBaseUrl}/proxy?url=${encodeURIComponent(url)}`;
+    if (media_resource === MEDIAR_ESOURCE.QQMP3) {
+      // 代理服务文件大小过大会报错提示，所以这里新开窗口下载 {"error":{"code":413,"message":"Body exceeds 10485760 bytes."}}
+      // url = `${proxyBaseUrl}/proxy?url=${encodeURIComponent(url)}`;
+      window.open(url, "_blank");
+      return Promise.resolve();
     }
     await downloadMusic(url, songName);
   }

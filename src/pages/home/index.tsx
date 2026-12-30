@@ -89,6 +89,8 @@ export function Home() {
   const handleSearch = useLockFn(
     async (item: SearchResultItem & { resource_scope: MediaResource[] }) => {
       const { keyword, resource_scope } = item;
+      // 清空分类ID
+      setCategoryId(0)
       setActiveTab(TAB_KEY.musicList);
       setLoading(true);
       try {

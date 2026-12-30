@@ -114,7 +114,9 @@ export function PlayList() {
                 className="text-[12px] text-red-400 py-1 px-2 cursor-pointer rounded-md hover:underline"
                 onClick={handleDeleteList}
               >
-                清空列表
+                {activePlayListKey === PLAY_LIST_KEY.DEFAULT ? '清空播放列表' : ''}
+                {activePlayListKey === PLAY_LIST_KEY.HISTORY ? '清空历史播放列表' : ''}
+                {activePlayListKey === PLAY_LIST_KEY.FAVORITE ? '清空收藏列表' : ''}
               </span>
             </div>
           )}

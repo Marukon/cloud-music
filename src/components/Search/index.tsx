@@ -25,12 +25,14 @@ type SearchMusicProps = {
   onSearch?: (item: SearchResultItem) => void;
 };
 
+let globalSongIndex = -1;
+
 export function SearchMusic(props: SearchMusicProps) {
   const { onSearch } = props;
   const inputRef = useRef<HTMLInputElement>(null);
   const submitButtonRef = useRef<HTMLButtonElement>(null);
   const pendingKeyword = useRef<string | null>(null);
-  const [songIndex, setSongIndex] = useState(0);
+  const [songIndex, setSongIndex] = useState(globalSongIndex);
   const [isFocused, setIsFocused] = useState(false);
   const { data: songNames = [] } = useQuery({
     ...getCategoryMusicListQueryOptions(initialCategoryId),
@@ -40,13 +42,19 @@ export function SearchMusic(props: SearchMusicProps) {
   });
   const songCount = songNames.length;
   const visibleSuggestion =
-    !isFocused && songCount ? songNames[songIndex % songCount] : undefined;
+    !isFocused && songCount && songIndex >= 0 ? songNames[songIndex % songCount] : undefined;
 
   useEffect(() => {
     if (isFocused || songCount < 2) return;
 
+    function setRandomIndex() {
+      const randomIndex = Math.floor(Math.random() * songCount);
+      setSongIndex(randomIndex);
+      globalSongIndex = randomIndex
+    }
+    setRandomIndex()
     const timer = window.setInterval(() => {
-      setSongIndex((index) => (index + 1) % songCount);
+      setRandomIndex()
     }, SUGGESTION_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [isFocused, songCount]);

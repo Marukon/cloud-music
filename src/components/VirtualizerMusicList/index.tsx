@@ -1,5 +1,5 @@
 import { MoreMenu, type MenuItem } from "@/baseUi/MoreMenu";
-import { MEDIAR_ESOURCE, PLAY_LIST_KEY, type PlayListKeyType } from "@/constant";
+import {PLAY_LIST_KEY, type PlayListKeyType } from "@/constant";
 import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { cn } from "@/utils/cn";
@@ -29,8 +29,6 @@ import {
   useRef,
 } from "react";
 import { toast } from "@/utils/toast";
-import { KuwoMusicIcon } from "../KuwoIcon";
-import { WangyiMusicIcon } from "../WangyiIcon";
 
 const SONG_ROW_HEIGHT = 32;
 const SONG_ROW_GAP = 8;
@@ -165,7 +163,7 @@ export function VirtualizerMusicList({
             const song = songs[index];
             if (!song) return null;
 
-            const { id, name, artist, media_resource = MEDIAR_ESOURCE.PUDUODUO } = song;
+            const { id, name, artist } = song;
             const isFavorite = favoriteSongIds.has(id);
             const isActive = playSongId === id;
             const isPlayingSong = isActive && isPlaying;
@@ -244,8 +242,6 @@ export function VirtualizerMusicList({
                 <span className="flex-1 min-w-0 truncate" title={songTitle}>
                   {songTitle}
                 </span>
-                {media_resource ===  MEDIAR_ESOURCE.QQMP3 && <KuwoMusicIcon size={18} backgroundColor="transparent" primaryColor="#a99aa1" noteColor="#a99aa1"/>}
-                {media_resource ===  MEDIAR_ESOURCE.PUDUODUO && <WangyiMusicIcon size={16} fill="#a99aa1"/>}
                 <MoreMenu
                   placement="bottom-end"
                   items={customizeMenuItems?.(song, menuItems) ?? menuItems}
