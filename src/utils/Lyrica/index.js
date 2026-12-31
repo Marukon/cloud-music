@@ -1,3 +1,8 @@
+
+/**
+ * https://github.com/mahan-ameri/Lyrica.js/blob/main/Lyrica.js
+ * 源代码来自Lyrica.js 然后新增了destroy方法
+ */
 class Lyrica {
   constructor(lyrics, options, callback) {
     this.lyricsText = lyrics;
@@ -11,9 +16,20 @@ class Lyrica {
 
     this.gCurrentLyric, this.lastPlayedLyric;
     this.contaScroll = true;
+    this.listenerController = new AbortController();
+    this.resumeTimer = undefined;
 
     this.validateInputs();
     this.parseLrc(lyrics);
+  }
+
+  destroy() {
+    if (this.listenerController.signal.aborted) return;
+
+    this.listenerController.abort();
+    this.pause?.();
+    clearTimeout(this.resumeTimer);
+    this.resumeTimer = undefined;
   }
 
   validateInputs() {
@@ -230,45 +246,47 @@ class Lyrica {
 
   scrollSyncHandler() {
     this.container.scrollTo({ top: 0 });
-    let resumeTimer;
+    const { signal } = this.listenerController;
     let isTouching = false;
     const { wheelScroll, touchScroll, changeOnclick } = this.options.animations;
     const pauseAutoScroll = () => {
-      clearTimeout(resumeTimer);
+      clearTimeout(this.resumeTimer);
+      this.resumeTimer = undefined;
       this.contaScroll = false;
     };
     const resumeAutoScroll = (lyricIndex = this.gCurrentLyric?.[2] ?? -1) => {
-      clearTimeout(resumeTimer);
+      clearTimeout(this.resumeTimer);
+      this.resumeTimer = undefined;
       this.contaScroll = true;
       if (this.options.animations.autoScroll) {
         this.scrollToActive(lyricIndex);
       }
     };
     const scheduleResume = (delay) => {
-      clearTimeout(resumeTimer);
-      if (!isTouching) {
-        resumeTimer = setTimeout(() => resumeAutoScroll(), delay);
-      }
+      clearTimeout(this.resumeTimer);
+      this.resumeTimer = isTouching
+        ? undefined
+        : setTimeout(() => resumeAutoScroll(), delay);
     };
 
     if (wheelScroll) {
       this.container.addEventListener("wheel", () => {
         pauseAutoScroll();
         scheduleResume(2150);
-      }, { passive: true });
+      }, { passive: true, signal });
     }
 
     if (touchScroll) {
       this.container.addEventListener("touchstart", () => {
         isTouching = true;
         pauseAutoScroll();
-      }, { passive: true });
+      }, { passive: true, signal });
       const finishTouch = (event) => {
         isTouching = event.touches.length > 0;
         scheduleResume(2000);
       };
-      this.container.addEventListener("touchend", finishTouch, { passive: true });
-      this.container.addEventListener("touchcancel", finishTouch, { passive: true });
+      this.container.addEventListener("touchend", finishTouch, { passive: true, signal });
+      this.container.addEventListener("touchcancel", finishTouch, { passive: true, signal });
     }
 
     if (changeOnclick) {
@@ -282,7 +300,7 @@ class Lyrica {
 
         this.audio.currentTime = Math.max(0, Number(time)) / 1000;
         resumeAutoScroll(lyricIndex);
-      })
+      }, { signal })
     }
 
     this.renderLyrics()
@@ -407,6 +425,7 @@ class Lyrica {
 
   syncLyrics() {
     const { options, times, lines, audio, offset } = this
+    const { signal } = this.listenerController
     const animationType = options.animations.type
     const advancedState = options.isAdvanced && options.doAdvanced
     let currentIndex = 0
@@ -424,8 +443,10 @@ class Lyrica {
     };
 
     const sync = () => {
+      if (signal.aborted) return
       clearInterval(interval)
       findIndex()
+      if (signal.aborted) return
       interval = setInterval(() => {
         let currentTime = audio.currentTime * 1000
         if (Math.abs(currentTime - lastCurrentTime) < 70) {
@@ -451,12 +472,12 @@ class Lyrica {
     this.pause = () => stopSync()
 
     if (options.autoStart) {
-      audio.addEventListener("play", sync)
-      audio.addEventListener("pause", stopSync)
-      audio.addEventListener("ended", stopSync)
+      audio.addEventListener("play", sync, { signal })
+      audio.addEventListener("pause", stopSync, { signal })
+      audio.addEventListener("ended", stopSync, { signal })
     }
 
-    audio.addEventListener("seeked", findIndex)
+    audio.addEventListener("seeked", findIndex, { signal })
     if (options.autoStart && !audio.paused && !audio.ended) sync()
   }
 
@@ -557,6 +578,8 @@ class Lyrica {
       this.gCurrentLyric = [lines[lyricIndex], times[lineIndex], lyricIndex];
       this.callbackFunction?.()
     }
+    if (this.listenerController.signal.aborted) return
+
     switch (mode) {
       case "solid":
         if (advanced) {

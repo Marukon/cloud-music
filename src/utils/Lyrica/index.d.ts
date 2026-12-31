@@ -61,6 +61,7 @@ export type LyricaAnimationType = "solid" | "scroll";
 
     start(): void;
     pause(): void;
+    destroy(): void;
 
     next(distance?: number): unknown;
     previous(distance?: number): unknown;

@@ -387,7 +387,7 @@ export function Player() {
           </div>
         </div>
         <div className="flex-1 flex-col h-full w-[50%]">
-          {/* {initialized && <Lyrics />} */}
+          {initialized && <Lyrics />}
         </div>
       </div>
 

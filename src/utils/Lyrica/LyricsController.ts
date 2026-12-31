@@ -46,7 +46,7 @@ export class LyricsController {
   }
 
   clear() {
-    this.instance?.pause?.();
+    this.instance?.destroy();
     this.instance = null;
     this.container?.replaceChildren?.();
   }
