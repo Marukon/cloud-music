@@ -28,9 +28,9 @@
 
 @keyframes playing {
   from {
-    height: 3px;
+    transform: scaleY(1.2);
   }
   to {
-    height: 8px;
+    transform: scaleY(1.8);
   }
 }

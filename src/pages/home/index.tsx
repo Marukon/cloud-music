@@ -49,12 +49,11 @@ export function Home() {
   const { data: categoryMusicList, isLoading: isCategoryMusicListLoading } =
     useQuery(getCategoryMusicListQueryOptions(categoryId));
 
-  const { addSongs, playSong, isPlaying } = usePlayerStore(
+  const { addSongs, playSong } = usePlayerStore(
     useShallow((state) => {
       return {
         addSongs: state.addSongs,
         playSong: state.playSong,
-        isPlaying: state.isPlaying,
       };
     }),
   );
@@ -132,7 +131,7 @@ export function Home() {
     }
   }, [isCategoryMusicListLoading]);
   return (
-    <div className="main-container flex flex-col gap-4 bg-[#FFF]/16 backdrop-blur-xs relative">
+    <div className="main-container flex flex-col gap-4 bg-[#FFF]/16 relative">
       {activeTab === TAB_KEY.musicList && (
         <div className="nav-container gap-2">
           <div
@@ -142,7 +141,6 @@ export function Home() {
             <span className="cursor-pointer">
               <MusicLogo
                 size={32}
-                playing={isPlaying}
                 fillColor="var(--app-theme-color)"
                 backgroundColor="transparent"
               />

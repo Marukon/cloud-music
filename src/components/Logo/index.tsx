@@ -4,7 +4,6 @@ interface MusicLogoProps {
   size?: number;
   backgroundColor: string;
   fillColor: string;
-  playing?: boolean;
   className?: string;
 }
 
@@ -12,7 +11,6 @@ export function MusicLogo({
   size = 48,
   backgroundColor,
   fillColor,
-  playing = true,
   className,
 }: MusicLogoProps) {
   return (
@@ -22,7 +20,6 @@ export function MusicLogo({
       height={size}
       viewBox="0 0 48 48"
       className={cn("music-logo", className)}
-      data-playing={playing}
       aria-hidden="true"
       focusable="false"
     >

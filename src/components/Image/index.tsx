@@ -1,5 +1,4 @@
 import { DEFAULT_IMG } from "@/constant/config";
-import { cn } from "@/utils/cn";
 import { useEffect, useState } from "react";
 
 type CustomImageProps = {
@@ -18,7 +17,6 @@ export function Images(
     onError,
     ...rest
   } = props;
-  const [isLoad, setIsLoad] = useState(false);
   const [url, setUrl] = useState(src);
   useEffect(() => {
     setUrl(src);
@@ -27,18 +25,12 @@ export function Images(
     <img
       src={url}
       alt={alt}
-      className={cn(
-        className,
-        opacityDuration && "transition-opacity duration-300",
-        (!isLoad && opacityDuration) ? "opacity-0" : "opacity-100",
-      )}
+      className={className}
       onLoad={(e) => {
-        setIsLoad(true);
         onLoad?.(e);
       }}
       onError={(e) => {
         setUrl(DEFAULT_IMG);
-        setIsLoad(true);
         onError?.(e);
       }}
       {...rest}

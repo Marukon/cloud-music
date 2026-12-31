@@ -1,5 +1,5 @@
 import { MoreMenu, type MenuItem } from "@/baseUi/MoreMenu";
-import {PLAY_LIST_KEY, type PlayListKeyType } from "@/constant";
+import { PLAY_LIST_KEY, type PlayListKeyType } from "@/constant";
 import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { cn } from "@/utils/cn";
@@ -15,12 +15,12 @@ import {
   ArrowDownFromLine,
   Download,
   Ellipsis,
+  Headphones,
   Heart,
   Pause,
   Play,
 } from "lucide-react";
 import { Empty } from "../Empty";
-import { PlayingIcon } from "../PlayingIcon";
 import {
   useCallback,
   useEffect,
@@ -220,15 +220,17 @@ export function VirtualizerMusicList({
                 onDoubleClick={() => onPlaySong(song)}
               >
                 {isPlayingSong ? (
-                  <PlayingIcon className="group-hover/music-item:hidden! min-w-[20px] h-[20px]" />
+                  <span className="text-[var(--app-theme-color)] group-hover/music-item:hidden! w-[18px] h-[18px] flex items-center justify-center">
+                    <Headphones size={14} />
+                  </span>
                 ) : (
-                  <span className="flex items-center shrink-0 group-hover/music-item:hidden min-w-[18px] h-[18px]">
+                  <span className="flex items-center justify-center shrink-0 group-hover/music-item:hidden w-[18px] h-[18px]">
                     {index + 1}
                   </span>
                 )}
                 <button
                   type="button"
-                  className="shrink-0 px-1! py-0.5! rounded-[4px] cursor-pointer group-hover/music-item:block hidden w-[18px] h-[18px] hover:opacity-80"
+                  className="shrink-0 px-1! py-0.5! rounded-[4px] cursor-pointer group-hover/music-item:block hidden w-[18px] h-[18px] hover:opacity-80 flex items-center justify-center"
                   title={isPlayingSong ? "暂停" : "播放"}
                   onClick={() => onPlaySong(song)}
                 >
@@ -238,7 +240,7 @@ export function VirtualizerMusicList({
                     <Play fill="#A99AA1" size={14} strokeWidth={2} />
                   )}
                 </button>
-               
+
                 <span className="flex-1 min-w-0 truncate" title={songTitle}>
                   {songTitle}
                 </span>

@@ -92,88 +92,13 @@
         color: #a99aa1;
         overflow-x: hidden;
         font-size: 14px;
+        background-color: #121212;
       }
 
-      /* 背景动画 */
-      .bg-animation {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(0, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-        background-size: 400% 400%;
-        animation: gradientBG 15s ease infinite;
-        z-index: -2;
-      }
-
-      .bg-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(20px);
-        z-index: -1;
-      }
-
-      @keyframes gradientBG {
-        0% {
-          background-position: 0% 50%;
-        }
-
-        50% {
-          background-position: 100% 50%;
-        }
-
-        100% {
-          background-position: 0% 50%;
-        }
-      }
 
       .music-logo {
         display: block;
         flex: none;
-      }
-
-      .music-logo__bars > rect {
-        transform-box: fill-box;
-        transform-origin: center bottom;
-        animation: music-logo-wave 1.05s ease-in-out infinite paused;
-      }
-
-      .music-logo[data-playing="true"] .music-logo__bars > rect {
-        animation-play-state: running;
-      }
-
-      .music-logo__bars > rect:nth-child(1) {
-        animation-delay: -0.18s;
-      }
-
-      .music-logo__bars > rect:nth-child(2) {
-        animation-delay: -0.5s;
-      }
-
-      .music-logo__bars > rect:nth-child(3) {
-        animation-delay: -0.75s;
-      }
-
-      @keyframes music-logo-wave {
-        0%,
-        100% {
-          transform: scaleY(0.5);
-        }
-
-        45% {
-          transform: scaleY(1);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .music-logo__bars > rect {
-          animation: none;
-        }
       }
 
       .music-logo-wrapper {
@@ -248,8 +173,6 @@
   </head>
 
   <body>
-    <div class="bg-animation"></div>
-    <div class="bg-overlay"></div>
     <div id="root">
       <div class="music-logo-wrapper">
         <svg

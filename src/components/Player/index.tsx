@@ -220,7 +220,7 @@ export function Player() {
           <div className="flex-col items-center justify-center w-full">
             <div className="current-cover-container">
               <Images
-                className={`current-cover ${isPlaying ? "animate-record-spin" : "animate-record-spin paused"}`}
+                className={`current-cover`}
                 src={
                   playingSong?.cover_art_url || DEFAULT_IMG
                 }
