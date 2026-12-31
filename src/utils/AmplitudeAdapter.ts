@@ -121,23 +121,27 @@ class AmplitudeAdapter {
     audio.addEventListener("error", this.onErrorListener);
   }
   off() {
+    const audio = this.getAudio();
+    if (!audio) {
+      return;
+    }
     if (this.onPlayListener) {
-      window.removeEventListener("play", this.onPlayListener);
+      audio.removeEventListener("play", this.onPlayListener);
     }
     if (this.onPauseListener) {
-      window.removeEventListener("pause", this.onPauseListener);
+      audio.removeEventListener("pause", this.onPauseListener);
     }
     if (this.onEndedListener) {
-      window.removeEventListener("ended", this.onEndedListener);
+      audio.removeEventListener("ended", this.onEndedListener);
     }
     if (this.onPlayingListener) {
-      window.removeEventListener("playing", this.onPlayingListener);
+      audio.removeEventListener("playing", this.onPlayingListener);
     }
     if (this.onWaitingListener) {
-      window.removeEventListener("waiting", this.onWaitingListener);
+      audio.removeEventListener("waiting", this.onWaitingListener);
     }
     if (this.onErrorListener) {
-      window.removeEventListener("error", this.onErrorListener);
+      audio.removeEventListener("error", this.onErrorListener);
     }
   }
 }

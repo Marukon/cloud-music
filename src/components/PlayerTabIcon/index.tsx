@@ -2,6 +2,8 @@ import { MusicLogo } from "../Logo";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { useShallow } from "zustand/shallow";
 import { Images } from "../Image";
+import { useMemo } from "react";
+import { buildMusicCoverUrl } from "@/utils";
 export function PlayerTabIcon({ active }: { active: boolean }) {
   const { isPlaying, playingSong } = usePlayerStore(
     useShallow((state) => {
@@ -12,11 +14,23 @@ export function PlayerTabIcon({ active }: { active: boolean }) {
     }),
   );
   const { cover_art_url } = playingSong ?? {};
-  if (isPlaying && cover_art_url && !active) {
+  const coverUrl = useMemo(() => {
+    if(cover_art_url){
+      return buildMusicCoverUrl({
+        baseUrl: cover_art_url,
+        params: {
+          size: 100
+        },
+      });
+    }
+    return ""
+  }, [cover_art_url])
+
+  if (isPlaying && coverUrl && !active) {
     return (
       <span className="flex items-center size-10 justify-center rounded-full bg-[#FFF]/6 backdrop-blur-xs shadow-[0_0px_9px_rgba(0,0,0,0.6)]">
         <Images
-          src={cover_art_url}
+          src={coverUrl}
           alt=""
           className="w-full h-full object-coverm overflow-hidden rounded-full"
           opacityDuration={false}

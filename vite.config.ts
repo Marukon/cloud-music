@@ -32,7 +32,7 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait-primary',
         background_color: '#121212',
-        theme_color: '#32454d',
+        theme_color: '#383838',
         icons: [
           {
             src: 'logo_192x192.png',

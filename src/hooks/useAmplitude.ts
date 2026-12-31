@@ -24,26 +24,18 @@ export function useAmplitude(props: UseAmplitudeProps) {
   const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
-    if (initialized) {
-      return;
-    }
     const volume = usePlayerStore.getState().volume;
-    if (!initialized) {
-      amplitudeAdapter.initialize({
-        volume: volume,
-      });
-      setInitialized(true);
-      amplitudeAdapter.on({
-        onPlaying: onPlayingRef.current,
-        onPause: onPauseRef.current,
-        onEnded: onEndedRef.current,
-        onError: onErrorRef.current,
-      });
-    }
-    return () => {
-      amplitudeAdapter.off();
-    };
-  }, [initialized]);
+    amplitudeAdapter.initialize({ volume });
+    amplitudeAdapter.on({
+      onPlaying: () => onPlayingRef.current?.(),
+      onPause: () => onPauseRef.current?.(),
+      onEnded: () => onEndedRef.current?.(),
+      onError: (error) => onErrorRef.current?.(error),
+    });
+    setInitialized(true);
+
+    return () => amplitudeAdapter.off();
+  }, []);
 
   return {
     initialized,

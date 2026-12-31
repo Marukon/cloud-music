@@ -16,15 +16,14 @@ export function musicToSong(music: MusicItem): Song {
   };
 }
 
-
-
 export function isMobileDevice() {
   const ua = navigator.userAgent;
 
-  return /Android|iPhone|iPod|Mobile|HarmonyOS|HMOS/i.test(ua)
-    || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  return (
+    /Android|iPhone|iPod|Mobile|HarmonyOS|HMOS/i.test(ua) ||
+    (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)
+  );
 }
-
 
 export function parseFileSize(size: string): number {
   const match = size.trim().match(/^([\d.]+)\s*(B|KB|MB|GB|TB)$/i);
@@ -49,10 +48,10 @@ export function parseFileSize(size: string): number {
 
 export function mergeArrays(arr1: any[], arr2: any[]) {
   const result = [];
-  if(arr1.length === 0){
+  if (arr1.length === 0) {
     return arr2;
   }
-  if(arr2.length === 0){
+  if (arr2.length === 0) {
     return arr1;
   }
   for (let i = 0; i < Math.max(arr1.length, arr2.length); i++) {
@@ -61,4 +60,37 @@ export function mergeArrays(arr1: any[], arr2: any[]) {
   }
 
   return result;
+}
+
+export function buildMusicCoverUrl(data: {
+  baseUrl: string;
+  params: {
+    size: number;
+  };
+}): string {
+  const { baseUrl, params } = data;
+  const { size } = params;
+  if (!baseUrl) {
+    throw new Error("Invalid API URL");
+  }
+  const url = new URL(baseUrl);
+  const { hostname } = url;
+
+  if (hostname.includes("music.126.net")) {
+    url.searchParams.set("param", `${size}y${size}`);
+    return url.toString();
+  }
+
+  if (hostname.includes("kuwo.cn")) {
+    const resizedPath = url.pathname.replace(
+      /\/albumcover\/\d+\//,
+      `/albumcover/${size}/`,
+    );
+    if (resizedPath !== url.pathname) {
+      url.pathname = resizedPath;
+      return url.toString();
+    }
+  }
+
+  return baseUrl;
 }

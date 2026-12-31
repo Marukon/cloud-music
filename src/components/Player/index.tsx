@@ -25,7 +25,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { useEffect, useEffectEvent, useRef } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef } from "react";
 import { PlayList } from "../PlayList";
 import { amplitudeAdapter } from "@/utils/AmplitudeAdapter";
 import { Lyrics } from "../Lyrics";
@@ -36,7 +36,7 @@ import { usePlayeListStore } from "@/stores/usePlayListStore";
 import { useShallow } from "zustand/react/shallow";
 import { useLockFn } from "ahooks";
 import { toast } from "@/utils/toast";
-import { isMobileDevice } from "@/utils";
+import { buildMusicCoverUrl, isMobileDevice } from "@/utils";
 import { DEFAULT_IMG } from "@/constant/config";
 import { Images } from "../Image";
 export type PlayerRef = {
@@ -217,6 +217,18 @@ export function Player() {
 
   const isFavorite = isFavoriteSong(playingSong as Song);
 
+  const coverUrl = useMemo(() => {
+    if(playingSong?.cover_art_url){
+      return buildMusicCoverUrl({
+        baseUrl: playingSong.cover_art_url,
+        params: {
+          size: 300,
+        },
+      });
+    }
+    return DEFAULT_IMG
+  }, [playingSong?.cover_art_url])
+
   return (
     <>
       <div className="current-song relative flex items-center justify-between">
@@ -226,7 +238,7 @@ export function Player() {
               <Images
                 className={`current-cover`}
                 src={
-                  playingSong?.cover_art_url || DEFAULT_IMG
+                  coverUrl
                 }
                 alt="专辑封面"
               />
