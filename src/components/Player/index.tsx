@@ -37,6 +37,8 @@ import { useShallow } from "zustand/react/shallow";
 import { useLockFn } from "ahooks";
 import { toast } from "@/utils/toast";
 import { isMobileDevice } from "@/utils";
+import { DEFAULT_IMG } from "@/constant/config";
+import { Images } from "../Image";
 export type PlayerRef = {
   onAddDefaultPlaylist: (musicList: Song[]) => void;
 };
@@ -217,11 +219,10 @@ export function Player() {
         <div className="flex flex-col items-center justify-center w-[50%]">
           <div className="flex-col items-center justify-center w-full">
             <div className="current-cover-container">
-              <img
+              <Images
                 className={`current-cover ${isPlaying ? "animate-record-spin" : "animate-record-spin paused"}`}
                 src={
-                  playingSong?.cover_art_url ||
-                  "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                  playingSong?.cover_art_url || DEFAULT_IMG
                 }
                 alt="专辑封面"
               />

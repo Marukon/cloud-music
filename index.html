@@ -1,228 +1,206 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#32454d" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="云音乐" />
 
-    <title>云音乐 · Cloud Music - 在线听音乐播放器</title>
-    <meta
-      name="description"
-      content="云音乐是一款免费在线听音乐播放器，支持搜索歌曲、歌手与专辑，同步歌词、播放列表和收藏。歌曲来源于歌曲宝（gequbao.cc），仅供个人娱乐体验。"
-    />
-    <meta
-      name="keywords"
-      content="云音乐,Cloud Music,在线听音乐,在线音乐播放器,网页听歌,免费听歌,歌曲,歌曲宝,gequbao,gequbao.cc,歌词同步,播放列表,音乐搜索,听歌网站"
-    />
-    <meta name="author" content="KianRuan" />
-    <meta name="robots" content="index, follow" />
-    <meta name="googlebot" content="index, follow" />
-    <link rel="canonical" href="https://kian-ruan.github.io/cloud-music/" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#32454d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="云音乐" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:site_name" content="云音乐 · Cloud Music" />
-    <meta
-      property="og:title"
-      content="云音乐 · Cloud Music - 在线听音乐播放器"
-    />
-    <meta
-      property="og:description"
-      content="免费在线听音乐，支持搜索歌曲、同步歌词与播放列表。歌曲来源于歌曲宝（gequbao.cc），仅供个人娱乐体验。"
-    />
-    <meta
-      property="og:url"
-      content="https://kian-ruan.github.io/cloud-music/"
-    />
-    <meta
-      property="og:image"
-      content="https://kian-ruan.github.io/cloud-music/og-image.png"
-    />
+  <title>云音乐 · Cloud Music - 在线听音乐播放器</title>
+  <meta name="description" content="云音乐是一款免费在线听音乐播放器，支持搜索歌曲、歌手与专辑，同步歌词、播放列表和收藏。歌曲来源于歌曲宝（gequbao.cc），仅供个人娱乐体验。" />
+  <meta name="keywords"
+    content="云音乐,Cloud Music,在线听音乐,在线音乐播放器,网页听歌,免费听歌,歌曲,歌曲宝,gequbao,gequbao.cc,歌词同步,播放列表,音乐搜索,听歌网站" />
+  <meta name="author" content="KianRuan" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow" />
+  <link rel="canonical" href="https://kian-ruan.github.io/cloud-music/" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="云音乐 · Cloud Music - 在线听音乐播放器"
-    />
-    <meta
-      name="twitter:description"
-      content="免费在线听音乐，支持搜索歌曲、同步歌词与播放列表。歌曲来源于歌曲宝（gequbao.cc）。"
-    />
-    <meta
-      name="twitter:image"
-      content="https://kian-ruan.github.io/cloud-music/og-image.png"
-    />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="云音乐 · Cloud Music" />
+  <meta property="og:title" content="云音乐 · Cloud Music - 在线听音乐播放器" />
+  <meta property="og:description" content="免费在线听音乐，支持搜索歌曲、同步歌词与播放列表。歌曲来源于歌曲宝（gequbao.cc），仅供个人娱乐体验。" />
+  <meta property="og:url" content="https://kian-ruan.github.io/cloud-music/" />
+  <meta property="og:image" content="https://kian-ruan.github.io/cloud-music/og-image.png" />
 
-    <link
-      rel="icon"
-      id="J_favicon"
-      type="image/svg+xml"
-      href="%BASE_URL%icons.svg"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="%BASE_URL%logo_192x192.png"
-    />
-    <style>
-      html,
-      body,
-      #root {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="云音乐 · Cloud Music - 在线听音乐播放器" />
+  <meta name="twitter:description" content="免费在线听音乐，支持搜索歌曲、同步歌词与播放列表。歌曲来源于歌曲宝（gequbao.cc）。" />
+  <meta name="twitter:image" content="https://kian-ruan.github.io/cloud-music/og-image.png" />
+
+  <link rel="icon" id="J_favicon" type="image/svg+xml" href="%BASE_URL%icons.svg" />
+  <link rel="apple-touch-icon" href="%BASE_URL%logo_192x192.png" />
+  <style>
+    html,
+    body,
+    #root {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #root {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    body {
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #a99aa1;
+      overflow-x: hidden;
+      font-size: 14px;
+    }
+
+    /* 背景动画 */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(0, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      z-index: -2;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(20px);
+      z-index: -1;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
       }
 
-      #root {
-        display: flex;
-        justify-content: center;
-        align-items: center;
+      50% {
+        background-position: 100% 50%;
       }
 
-      body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-        color: #a99aa1;
-        overflow-x: hidden;
-        font-size: 14px;
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .music-logo {
+      display: block;
+      flex: none;
+    }
+
+    .music-logo__bars>rect {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: music-logo-wave 1.05s ease-in-out infinite paused;
+    }
+
+    .music-logo[data-playing="true"] .music-logo__bars>rect {
+      animation-play-state: running;
+    }
+
+    .music-logo__bars>rect:nth-child(1) {
+      animation-delay: -0.18s;
+    }
+
+    .music-logo__bars>rect:nth-child(2) {
+      animation-delay: -0.5s;
+    }
+
+    .music-logo__bars>rect:nth-child(3) {
+      animation-delay: -0.75s;
+    }
+
+    @keyframes music-logo-wave {
+
+      0%,
+      100% {
+        transform: scaleY(0.5);
       }
 
-      /* 背景动画 */
-      .bg-animation {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(0, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-        background-size: 400% 400%;
-        animation: gradientBG 15s ease infinite;
-        z-index: -2;
+      45% {
+        transform: scaleY(1);
       }
+    }
 
-      .bg-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(20px);
-        z-index: -1;
+    @media (prefers-reduced-motion: reduce) {
+      .music-logo__bars>rect {
+        animation: none;
       }
+    }
 
-      @keyframes gradientBG {
-        0% {
-          background-position: 0% 50%;
-        }
+    .music-logo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 300px;
+      height: 300px;
+      gap: 20px;
+      font-size: 16px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+  <script>
+    (function () {
+      var THEME_COLORS = {
+        morning: "#03dd6c",
+        afternoon: "#d595ff",
+        evening: "#f86b6f",
+      };
+      function getThemeColor() {
+        const hour = new Date().getHours();
 
-        50% {
-          background-position: 100% 50%;
-        }
-
-        100% {
-          background-position: 0% 50%;
-        }
-      }
-
-      .music-logo {
-        display: block;
-        flex: none;
-      }
-      .music-logo__bars > rect {
-        transform-box: fill-box;
-        transform-origin: center bottom;
-        animation: music-logo-wave 1.05s ease-in-out infinite paused;
-      }
-      .music-logo[data-playing="true"] .music-logo__bars > rect {
-        animation-play-state: running;
-      }
-      .music-logo__bars > rect:nth-child(1) {
-        animation-delay: -0.18s;
-      }
-      .music-logo__bars > rect:nth-child(2) {
-        animation-delay: -0.5s;
-      }
-      .music-logo__bars > rect:nth-child(3) {
-        animation-delay: -0.75s;
-      }
-      @keyframes music-logo-wave {
-        0%,
-        100% {
-          transform: scaleY(0.5);
-        }
-
-        45% {
-          transform: scaleY(1);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .music-logo__bars > rect {
-          animation: none;
-        }
-      }
-      .music-logo-wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        width: 300px;
-        height: 300px;
-        gap: 20px;
-        font-size: 16px;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-      }
-    </style>
-    <script>
-      (function () {
-        var THEME_COLORS = {
-          morning: "#03dd6c",
-          afternoon: "#d595ff",
-          evening: "#f86b6f",
-        };
-        function getThemeColor() {
-          const hour = new Date().getHours();
-
-          if (hour >= 6 && hour < 12) {
-            return THEME_COLORS.morning;
-          }
-
-          if (hour >= 12 && hour < 18) {
-            return THEME_COLORS.morning;
-          }
-
+        if (hour >= 6 && hour < 12) {
           return THEME_COLORS.morning;
         }
-        function setThemeColor() {
-          let color = getThemeColor();
-          document.documentElement.style.setProperty(
-            "--app-theme-color",
-            color,
-          );
-          window.__APP_THEME_COLOR__ = color;
-          setFaviconColor(color);
+
+        if (hour >= 12 && hour < 18) {
+          return THEME_COLORS.morning;
         }
-        function setFaviconColor(color) {
-          const svg = `
+
+        return THEME_COLORS.morning;
+      }
+      function setThemeColor() {
+        let color = getThemeColor();
+        document.documentElement.style.setProperty(
+          "--app-theme-color",
+          color,
+        );
+        window.__APP_THEME_COLOR__ = color;
+        setFaviconColor(color);
+      }
+      function setFaviconColor(color) {
+        const svg = `
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 48 48" class="music-logo" data-playing="false" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="12" fill="transparent"></rect><g fill="${color}"><path d="M19 11.6a2 2 0 0 1 2.5-1.94l9.1 2.36a2 2 0 1 1-1 3.87L23 14.2v15.6c0 3.87-3.42 6.7-7.9 6.7-3.84 0-6.6-1.93-6.6-4.7 0-3.08 3.12-5.5 7.15-5.5 1.2 0 2.34.19 3.35.57V11.6Z"></path><g class="music-logo__bars"><rect x="25.75" y="26.5" width="4" height="10" rx="1.5"></rect><rect x="31.5" y="21.5" width="4" height="15" rx="1.5"></rect><rect x="37.25" y="24.5" width="4" height="12" rx="1.5"></rect></g></g></svg>
         `;
-          const link = document.querySelector("#J_favicon");
-          if (link) {
-            link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-          }
+        const link = document.querySelector("#J_favicon");
+        if (link) {
+          link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
         }
-        setThemeColor();
-      })();
-    </script>
-    <script>
+      }
+      setThemeColor();
+    })();
+  </script>
+  <script type="module">
+    if (!import.meta.env.DEV) {
       var _hmt = _hmt || [];
       (function () {
         var hm = document.createElement("script");
@@ -230,39 +208,32 @@
         var s = document.getElementsByTagName("script")[0];
         s.parentNode.insertBefore(hm, s);
       })();
-    </script>
-  </head>
-  <body>
-    <div class="bg-animation"></div>
-    <div class="bg-overlay"></div>
-    <div id="root">
-      <div class="music-logo-wrapper">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="48"
-          height="48"
-          viewBox="0 0 48 48"
-          class="music-logo"
-          data-playing="true"
-          aria-hidden="true"
-          focusable="false"
-          style="transform: scale(2);"
-        >
-          <rect width="20" height="48" rx="12" fill="transparent" />
-          <g fill="var(--app-theme-color)">
-            <path
-              d="M19 11.6a2 2 0 0 1 2.5-1.94l9.1 2.36a2 2 0 1 1-1 3.87L23 14.2v15.6c0 3.87-3.42 6.7-7.9 6.7-3.84 0-6.6-1.93-6.6-4.7 0-3.08 3.12-5.5 7.15-5.5 1.2 0 2.34.19 3.35.57V11.6Z"
-            />
-            <g class="music-logo__bars">
-              <rect x="25.75" y="26.5" width="4" height="10" rx="1.5" />
-              <rect x="31.5" y="21.5" width="4" height="15" rx="1.5" />
-              <rect x="37.25" y="24.5" width="4" height="12" rx="1.5" />
-            </g>
+    }
+  </script>
+</head>
+
+<body>
+  <div class="bg-animation"></div>
+  <div class="bg-overlay"></div>
+  <div id="root">
+    <div class="music-logo-wrapper">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" class="music-logo"
+        data-playing="true" aria-hidden="true" focusable="false" style="transform: scale(2)">
+        <rect width="20" height="48" rx="12" fill="transparent" />
+        <g fill="var(--app-theme-color)">
+          <path
+            d="M19 11.6a2 2 0 0 1 2.5-1.94l9.1 2.36a2 2 0 1 1-1 3.87L23 14.2v15.6c0 3.87-3.42 6.7-7.9 6.7-3.84 0-6.6-1.93-6.6-4.7 0-3.08 3.12-5.5 7.15-5.5 1.2 0 2.34.19 3.35.57V11.6Z" />
+          <g class="music-logo__bars">
+            <rect x="25.75" y="26.5" width="4" height="10" rx="1.5" />
+            <rect x="31.5" y="21.5" width="4" height="15" rx="1.5" />
+            <rect x="37.25" y="24.5" width="4" height="12" rx="1.5" />
           </g>
-        </svg>
-        <div>乐者,心之动也;言不尽,歌由之...</div>
-      </div>
+        </g>
+      </svg>
+      <div>乐者,心之动也;言不尽,歌由之...</div>
     </div>
-    <script type="module" src="./src/main.tsx"></script>
-  </body>
+  </div>
+  <script type="module" src="./src/main.tsx"></script>
+</body>
+
 </html>

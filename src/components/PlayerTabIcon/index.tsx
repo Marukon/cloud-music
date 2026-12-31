@@ -1,6 +1,7 @@
 import { MusicLogo } from "../Logo";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { useShallow } from "zustand/shallow";
+import { Images } from "../Image";
 export function PlayerTabIcon({ active }: { active: boolean }) {
   const { isPlaying, playingSong } = usePlayerStore(
     useShallow((state) => {
@@ -13,11 +14,12 @@ export function PlayerTabIcon({ active }: { active: boolean }) {
   const { cover_art_url } = playingSong ?? {};
   if (isPlaying && cover_art_url && !active) {
     return (
-      <span className="flex items-center size-10 justify-center rounded-full bg-[#FFF]/6 backdrop-blur-xs shadow-[0_0px_12px_rgba(0,0,0,0.6)] animate-record-spin">
-        <img
+      <span className="flex items-center size-10 justify-center rounded-full bg-[#FFF]/6 backdrop-blur-xs shadow-[0_0px_9px_rgba(0,0,0,0.6)] animate-record-spin">
+        <Images
           src={cover_art_url}
           alt=""
           className="w-full h-full object-coverm overflow-hidden rounded-full"
+          opacityDuration={false}
         />
       </span>
     );

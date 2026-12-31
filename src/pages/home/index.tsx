@@ -90,7 +90,7 @@ export function Home() {
     async (item: SearchResultItem & { resource_scope: MediaResource[] }) => {
       const { keyword, resource_scope } = item;
       // 清空分类ID
-      setCategoryId(0)
+      setCategoryId(0);
       setActiveTab(TAB_KEY.musicList);
       setLoading(true);
       try {
@@ -99,8 +99,8 @@ export function Home() {
           queryFn: () => {
             return searchMusic({ word: keyword, resource_scope });
           },
-          staleTime: Infinity,
-          gcTime: Infinity,
+          staleTime: 10 * 60 * 1000, // 10分钟
+          gcTime: 10 * 60 * 1000, // 10分钟
         });
         const { songs = [] } = result?.data ?? {};
         setMusicList(songs as Song[]);

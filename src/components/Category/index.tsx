@@ -2,6 +2,7 @@ import { kugouSingerData } from "@/mock/kugouSinger";
 import { CategoryWangyiyun, type CategoryItem } from "./Wangyiyun";
 import { useState } from "react";
 import "./style.css";
+import { Images } from "../Image";
 
 type CategoryProps = {
   onSelectCategory: (item: CategoryItem) => void;
@@ -93,7 +94,7 @@ export function Category(props: CategoryProps) {
           const url = imgurl.replace("{size}", "80");
           return (
             <div
-              className="flex flex-col items-center gap-1 cursor-pointer w-15 p-1 hover:bg-white/10 max-w-[50px] overflow-hidden rounded-sm group/song-item shrink-0 text-[12px]"
+              className="flex flex-col items-center gap-1 cursor-pointer w-15 p-1 hover:bg-white/10 overflow-hidden rounded-sm group/song-item shrink-0 text-[12px]"
               key={singerid}
               onClick={() =>
                 handleSearch({
@@ -103,11 +104,13 @@ export function Category(props: CategoryProps) {
               }
               title={singername}
             >
-              <img
-                className="w-[48px] max-h-[48px] rounded-[4px] block"
-                src={url}
-                alt={singername}
-              />
+              <div className="w-[48px] h-[48px] rounded-[4px] block overflow-hidden bg-white/10">
+                <Images
+                  className="w-full h-full object-cover  block"
+                  src={url}
+                  alt={singername}
+                />
+              </div>
               <span className="text-center line-clamp-2 group-hover/song-item:text-[var(--app-theme-color)]">
                 {singername}
               </span>

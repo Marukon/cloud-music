@@ -14,8 +14,8 @@ export function getCategoryMusicListQueryOptions(categoryId: number) {
       return data?.list ?? [];
     },
     enabled: !!categoryId,
-    staleTime: Infinity,
-    gcTime: Infinity,
+    staleTime: 10 * 60 * 1000, // 10分钟
+    gcTime: 10 * 60 * 1000, // 10分钟
   });
 }
 
