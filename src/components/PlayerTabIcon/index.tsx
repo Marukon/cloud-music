@@ -15,16 +15,16 @@ export function PlayerTabIcon({ active }: { active: boolean }) {
   );
   const { cover_art_url } = playingSong ?? {};
   const coverUrl = useMemo(() => {
-    if(cover_art_url){
+    if (cover_art_url) {
       return buildMusicCoverUrl({
         baseUrl: cover_art_url,
         params: {
-          size: 100
+          size: 300,
         },
       });
     }
-    return ""
-  }, [cover_art_url])
+    return "";
+  }, [cover_art_url]);
 
   if (isPlaying && coverUrl && !active) {
     return (
@@ -39,7 +39,7 @@ export function PlayerTabIcon({ active }: { active: boolean }) {
     );
   }
   return (
-    <span className="flex items-center justify-center  rounded-[8px] bg-[#FFF]/6 backdrop-blur-xs">
+    <span className="flex items-center justify-center  rounded-[8px] bg-[#FFF]/10 backdrop-blur-xs">
       <MusicLogo
         size={40}
         fillColor={active ? "var(--app-theme-color)" : "#FFF"}

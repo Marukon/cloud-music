@@ -53,11 +53,11 @@ export function BottomTab({
   return (
     <nav
       className={cn(
-        `fixed left-0 right-0 bottom-0 z-50 border-t border-white/5 bg-[rgba(255, 255, 255, 0.08)]  backdrop-blur-sm pb-[env(safe-area-inset-bottom)] justify-center`,
+        `fixed left-[12px] right-[12px] bottom-[var(--footer-tab-bottom)] z-50  bg-white/10 backdrop-blur-sm  justify-center rounded-[50px]`,
         className,
       )}
     >
-      <div className="w-full overflow-hidden flex py-1 items-center justify-around px-8 h-[52px]">
+      <div className="w-full overflow-hidden flex py-1 items-center justify-around px-8 h-[var(--footer-tab-height)]">
         {tabs.map(({ key, label, icon: Icon }) => {
           const active = currentTab === key;
           let iconNode: React.ReactNode = (

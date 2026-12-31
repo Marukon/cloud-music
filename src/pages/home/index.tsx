@@ -158,7 +158,7 @@ export function Home() {
           />
         </div>
       )}
-      <div className="flex gap-4 h-[calc(100%-48px)] content-container  w-full">
+      <div className="flex gap-4 h-[calc(100%-54px)] content-container  w-full">
         <div
           className={cn(
             "content-section w-[330px] shrink-0",
@@ -178,7 +178,7 @@ export function Home() {
         </div>
         <div
           className={cn(
-            "playlist-section relative w-[330px] shrink-0",
+            "musiclist-section relative w-[330px] shrink-0",
             activeTab === TAB_KEY.musicList ? "flex!" : "hidden",
           )}
         >
@@ -191,7 +191,7 @@ export function Home() {
         </div>
         <div
           className={cn(
-            `player-section min-w-[360px] flex-1 pt-2`,
+            `player-section min-w-[360px] flex-1`,
             activeTab === TAB_KEY.player ? "flex!" : "hidden",
           )}
         >

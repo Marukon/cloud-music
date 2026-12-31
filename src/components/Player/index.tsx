@@ -234,7 +234,7 @@ export function Player() {
       <div className="current-song relative flex items-center justify-between">
         <div className="flex flex-col items-center justify-center w-[50%]">
           <div className="flex-col items-center justify-center w-full">
-            <div className="current-cover-container">
+            <div className="current-cover-container mb-2">
               <Images
                 className={`current-cover`}
                 src={
@@ -243,9 +243,9 @@ export function Player() {
                 alt="专辑封面"
               />
             </div>
-            <div className="current-info flex-col flex  flex-1 gap-1 justify-center h-12">
-              <span className="text-center">{playingSong?.name}</span>
-              <span className="text-[12px]! text-center">
+            <div className="current-info flex-col flex  flex-1 gap-1 justify-center">
+              <span className="text-center whitespace-nowrap text-ellipsis overflow-hidden">{playingSong?.name}</span>
+              <span className="text-[12px]! text-center whitespace-nowrap text-ellipsis overflow-hidden">
                 {playingSong?.artist}
               </span>
             </div>
