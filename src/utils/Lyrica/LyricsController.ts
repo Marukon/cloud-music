@@ -1,5 +1,4 @@
-import Lyrica from "lyrica";
-
+import Lyrica from "@/utils/Lyrica";
 // https://github.com/mahan-ameri/lyrica.js/
 export interface LyricsControllerOptions {
   audio: HTMLAudioElement;

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "@/stores/usePlayerStore";
-import { LyricsController } from "@/utils/LyricsController";
+import { LyricsController } from "@/utils/Lyrica/LyricsController";
 import { amplitudeAdapter } from "@/utils/AmplitudeAdapter";
 import "./style.css";
 
