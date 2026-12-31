@@ -205,6 +205,10 @@ export function Player() {
     };
   });
 
+  const handleToggleVolume = () => {
+    setVolume(volume === 0 ? 100 : 0);
+  };
+
   const handleAddToFavorite = () => {
     if (playingSong) {
       toggleFavoriteSong(playingSong);
@@ -273,7 +277,7 @@ export function Player() {
           </div>
           <div className="flex items-center justify-between flex-1 w-full">
             <div className="volume-container relative  p-1 hover:bg-gray-500/20 rounded-md hover:text-[var(--app-theme-color)]">
-              <span className="cursor-pointer">
+              <span className="cursor-pointer" title="音量调节" onClick={handleToggleVolume}>
                 {volume > 0 && volume < 80 && <Volume1 size={14} />}
                 {volume >= 80 && <Volume2 size={14} />}
                 {volume === 0 && <VolumeX size={14} />}

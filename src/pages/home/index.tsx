@@ -98,8 +98,8 @@ export function Home() {
           queryFn: () => {
             return searchMusic({ word: keyword, resource_scope });
           },
-          staleTime: 10 * 60 * 1000, // 10分钟
-          gcTime: 10 * 60 * 1000, // 10分钟
+          staleTime: 0, // 10分钟
+          gcTime: 0, // 10分钟
         });
         const { songs = [] } = result?.data ?? {};
         setMusicList(songs as Song[]);
