@@ -42,7 +42,7 @@ type VirtualizerMusicListProps = {
   songs: Song[];
   playlistKey?: PlayListKeyType;
   onPlaySong: (song: Song) => void;
-  emptyTitle?: string;
+  emptyTitle?: string | React.ReactNode;
   scrollToPlayingSong?: boolean;
   customizeMenuItems?: (song: Song, defaultItems: MenuItem[]) => MenuItem[];
 };
@@ -223,7 +223,7 @@ export function VirtualizerMusicList({
                 onDoubleClick={() => onPlaySong(song)}
               >
                 {isPlayingSong ? (
-                  <span className="text-[var(--app-theme-color)] group-hover/music-item:hidden! w-[18px] h-[18px] flex items-center justify-center">
+                  <span className="group-hover/music-item:hidden! w-[18px] h-[18px] flex items-center justify-center">
                     <Headphones size={14} />
                   </span>
                 ) : (

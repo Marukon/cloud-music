@@ -3,7 +3,7 @@ import "./index.less";
 import { cn } from "@/utils/cn";
 export type EmptyProps = {
   icon?: React.ReactNode;
-  title?: string;
+  title?: string | React.ReactNode;
   description?: string;
   className?: string;
 }

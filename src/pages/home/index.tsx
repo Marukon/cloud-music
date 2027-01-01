@@ -22,10 +22,8 @@ import type { CategoryItem } from "@/components/Category/Wangyiyun";
 import { searchMusic } from "@/apis/music";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MEDIAR_ESOURCE, type MediaResource } from "@/constant";
-import {
-  getCategoryMusicListQueryOptions,
-  initialCategoryId,
-} from "@/components/Category/utils";
+import { getCategoryMusicListQueryOptions } from "@/components/Category/utils";
+import { TOP_RISING_CATEGORY_ID, wangyiyun_category } from "@/mock/wangyiyun";
 
 function getSearchQueryKey(keyword: string) {
   return ["searchMusic", keyword];
@@ -36,7 +34,8 @@ export function Home() {
   const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const { xl } = useResponsive();
-  const [categoryId, setCategoryId] = useState<number>(initialCategoryId);
+  const [categoryId, setCategoryId] = useState<number>(TOP_RISING_CATEGORY_ID);
+  const [musicListTitle, setMusicListTitle] = useState<string>("");
   const { activeTab, setActiveTab } = useBottomTabsStore(
     useShallow((state) => {
       return {
@@ -46,8 +45,15 @@ export function Home() {
     }),
   );
 
-  const { data: categoryMusicList, isLoading: isCategoryMusicListLoading } =
-    useQuery(getCategoryMusicListQueryOptions(categoryId));
+  const {
+    data: categoryMusicList,
+    isLoading: isCategoryMusicListLoading,
+    isSuccess,
+  } = useQuery({
+    ...getCategoryMusicListQueryOptions(categoryId),
+    staleTime: 10 * 1000,
+    gcTime: 10 * 1000,
+  });
 
   const { addSongs, playSong } = usePlayerStore(
     useShallow((state) => {
@@ -98,11 +104,12 @@ export function Home() {
           queryFn: () => {
             return searchMusic({ word: keyword, resource_scope });
           },
-          staleTime: 0, // 10分钟
-          gcTime: 0, // 10分钟
+          staleTime: 10 * 1000,
+          gcTime: 10 * 1000,
         });
         const { songs = [] } = result?.data ?? {};
         setMusicList(songs as Song[]);
+        setMusicListTitle(keyword);
       } catch (error) {
         console.error(error);
       } finally {
@@ -130,6 +137,16 @@ export function Home() {
       setLoading(false);
     }
   }, [isCategoryMusicListLoading]);
+
+  useEffect(() => {
+    if (isSuccess) {
+      setMusicListTitle(
+        () =>
+          wangyiyun_category.find((item) => item.id === categoryId)?.name ?? "",
+      );
+    }
+  }, [isSuccess, categoryId]);
+
   return (
     <div className="main-container flex flex-col gap-4 bg-[#FFF]/16 relative">
       {activeTab === TAB_KEY.musicList && (
@@ -187,6 +204,7 @@ export function Home() {
             loading={loading}
             onPlayMusic={handlePlayMusic}
             onAddAllToPlaylist={onAddAllToPlaylist}
+            listTitle={musicListTitle}
           />
         </div>
         <div
@@ -198,12 +216,14 @@ export function Home() {
           <Player />
         </div>
       </div>
-      <BottomTab
-        className="foot-tabs"
-        value={activeTab}
-        onChange={handleChangeTab}
-        customPlayerIcon={({ active }) => <PlayerTabIcon active={active} />}
-      />
+      {!xl && (
+        <BottomTab
+          className="foot-tabs"
+          value={activeTab}
+          onChange={handleChangeTab}
+          customPlayerIcon={({ active }) => <PlayerTabIcon active={active} />}
+        />
+      )}
     </div>
   );
 }

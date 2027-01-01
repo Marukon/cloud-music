@@ -1,6 +1,6 @@
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import type { Song } from "amplitudejs";
-import { ListMusic, ListPlus } from "lucide-react";
+import { ListPlus } from "lucide-react";
 import { Loading } from "../Loading";
 import {
   VirtualizerMusicList,
@@ -11,37 +11,40 @@ import { useEffect, useRef } from "react";
 type MusicListProps = {
   musicList?: Song[];
   loading?: boolean;
+  listTitle?: string;
   onPlayMusic: (song: Song) => void;
   onAddAllToPlaylist: (songs: Song[]) => void;
 };
 
 export function MusicList(props: MusicListProps) {
-  const { musicList = [], loading, onPlayMusic, onAddAllToPlaylist } = props;
+  const {
+    musicList = [],
+    listTitle,
+    loading,
+    onPlayMusic,
+    onAddAllToPlaylist,
+  } = props;
   const addNextSong = usePlayerStore((state) => state.addNextSong);
 
   const virtualizerRef = useRef<VirtualizerMusicListRef>(null);
 
   useEffect(() => {
-    virtualizerRef?.current?.scrollToIndex(0)
-  }, [musicList])
+    virtualizerRef?.current?.scrollToIndex(0);
+  }, [musicList]);
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="pb-2 flex items-center justify-between">
-        <span className="flex">
-          <span className="music-list-title flex gap-1 items-center">
-            <ListMusic size={20} />
-            <span className="">歌曲列表</span>
+    <div className="flex flex-col h-full relative">
+      {loading && <Loading className="z-10 mt-1.5" />}
+      <div className="pb-2 flex items-center justify-between gap-3">
+        <span className="flex-1 music-list-title gap-1 items-center whitespace-nowrap overflow-hidden text-ellipsis block">
+          歌曲列表{" "}
+          <span className="text-[#a99aa1]/[50%]">
+            {listTitle ? `- ${listTitle}` : ""}
           </span>
         </span>
-        {loading && (
-          <div className="flex flex-1 items-center justify-center h-5 relative">
-            <Loading />
-          </div>
-        )}
         {musicList.length > 0 && (
           <span
-            className="text-[var(--app-theme-color)] cursor-pointer text-[12px] hover:text-[var(--app-theme-color)]/80 hover:underline"
+            className="text-[var(--app-theme-color)]/[75%] cursor-pointer text-[12px] hover:underline shrink-0"
             onClick={() => onAddAllToPlaylist(musicList)}
           >
             加入播放列表
@@ -53,7 +56,13 @@ export function MusicList(props: MusicListProps) {
         ref={virtualizerRef}
         songs={musicList}
         onPlaySong={onPlayMusic}
-        emptyTitle={loading ? undefined : "搜索框输入关键词或点击分类获取歌曲"}
+        emptyTitle={
+          loading ? undefined : (
+            <div className="flex flex-col items-center justify-center gap-0.5">
+              <div>歌曲列表为空</div>
+            </div>
+          )
+        }
         customizeMenuItems={(song, items) => {
           let newItems = [...items];
           newItems.splice(1, 0, {

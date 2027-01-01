@@ -122,7 +122,6 @@ export function Player() {
   const handleVolumeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const volume = Number(event.target.value);
     setVolume(volume);
-    amplitudeAdapter.setVolume(volume / 100);
   };
 
   const handleQualityChange = (quality: QualityType) => {
@@ -234,7 +233,7 @@ export function Player() {
       <div className="current-song relative flex items-center justify-between">
         <div className="flex flex-col items-center justify-center w-[50%]">
           <div className="flex-col items-center justify-center w-full">
-            <div className="current-cover-container mb-2">
+            <div className="current-cover-container mb-3">
               <Images
                 className={`current-cover`}
                 src={
@@ -243,7 +242,7 @@ export function Player() {
                 alt="专辑封面"
               />
             </div>
-            <div className="current-info flex-col flex  flex-1 gap-1 justify-center">
+            <div className="current-info flex-col flex  flex-1 gap-1 justify-center mb-2">
               <span className="text-center whitespace-nowrap text-ellipsis overflow-hidden">{playingSong?.name}</span>
               <span className="text-[12px]! text-center whitespace-nowrap text-ellipsis overflow-hidden">
                 {playingSong?.artist}
@@ -268,7 +267,7 @@ export function Player() {
           </div>
           <div className="flex items-center justify-between py-3 gap-4">
             <button className="control-btn small" onClick={() => prev()}>
-              <SkipBack fill="#A99AA1" size={18} strokeWidth={2} />
+              <SkipBack fill="#A99AA1" size={16} strokeWidth={2} />
             </button>
             <button
               type="button"
@@ -278,13 +277,13 @@ export function Player() {
               onClick={() => togglePlayback()}
             >
               {isPlaying ? (
-                <Pause fill="#A99AA1" size={28} strokeWidth={2} />
+                <Pause fill="#A99AA1" size={18} strokeWidth={2} />
               ) : (
-                <Play fill="#A99AA1" size={28} strokeWidth={2} />
+                <Play fill="#A99AA1" size={18} strokeWidth={2} />
               )}
             </button>
             <button className="control-btn small" onClick={() => next()}>
-              <SkipForward fill="#A99AA1" size={18} strokeWidth={2} />
+              <SkipForward fill="#A99AA1" size={16} strokeWidth={2} />
             </button>
           </div>
           <div className="flex items-center justify-between flex-1 w-full">

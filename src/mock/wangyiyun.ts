@@ -1,8 +1,13 @@
 // wangyiyun 官网的分类
 
+
+export const TOP_RISING_CATEGORY_ID = 19723756;
+
+export const HOT_CATEGORY_ID = 3778678;
+
 export const wangyiyun_category = [
   {
-    id: 19723756,
+    id: TOP_RISING_CATEGORY_ID,
     name: "飙升榜",
   },
   {
@@ -14,7 +19,7 @@ export const wangyiyun_category = [
     name: "原创榜",
   },
   {
-    id: 3778678,
+    id: HOT_CATEGORY_ID,
     name: "热歌榜",
   },
   {

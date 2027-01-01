@@ -2,10 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import type { Song } from "amplitudejs";
 import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import {
-  getCategoryMusicListQueryOptions,
-  initialCategoryId,
-} from "@/components/Category/utils";
+import { getCategoryMusicListQueryOptions } from "@/components/Category/utils";
+import { HOT_CATEGORY_ID } from "@/mock/wangyiyun";
+import { toast } from "@/utils/toast";
 
 const DEFAULT_PLACEHOLDER = "搜索音乐、歌手、专辑...";
 const SUGGESTION_INTERVAL_MS = 10_000;
@@ -35,14 +34,16 @@ export function SearchMusic(props: SearchMusicProps) {
   const [songIndex, setSongIndex] = useState(globalSongIndex);
   const [isFocused, setIsFocused] = useState(false);
   const { data: songNames = [] } = useQuery({
-    ...getCategoryMusicListQueryOptions(initialCategoryId),
-    // 订阅首页已有的榜单缓存，轮播不重复请求接口。
-    enabled: false,
+    ...getCategoryMusicListQueryOptions(HOT_CATEGORY_ID),
     select: selectSongNames,
+    staleTime: 10 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
   });
   const songCount = songNames.length;
   const visibleSuggestion =
-    !isFocused && songCount && songIndex >= 0 ? songNames[songIndex % songCount] : undefined;
+    !isFocused && songCount && songIndex >= 0
+      ? songNames[songIndex % songCount]
+      : undefined;
 
   useEffect(() => {
     if (isFocused || songCount < 2) return;
@@ -50,11 +51,11 @@ export function SearchMusic(props: SearchMusicProps) {
     function setRandomIndex() {
       const randomIndex = Math.floor(Math.random() * songCount);
       setSongIndex(randomIndex);
-      globalSongIndex = randomIndex
+      globalSongIndex = randomIndex;
     }
-    setRandomIndex()
+    setRandomIndex();
     const timer = window.setInterval(() => {
-      setRandomIndex()
+      setRandomIndex();
     }, SUGGESTION_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [isFocused, songCount]);
@@ -66,6 +67,12 @@ export function SearchMusic(props: SearchMusicProps) {
       (pendingKeyword.current ?? visibleSuggestion);
     pendingKeyword.current = null;
     if (!keyword) return;
+    if(keyword.length > 30){
+      toast.error({
+        description: "搜索关键词长度不能超过30个字符",
+      });
+      return;
+    }
 
     const form = e.currentTarget;
     const focusedElement = form.ownerDocument.activeElement;
@@ -100,8 +107,10 @@ export function SearchMusic(props: SearchMusicProps) {
             relatedTarget === submitButtonRef.current
               ? currentTarget.value.trim()
               : null;
-          currentTarget.value = "";
-          setIsFocused(false);
+          setTimeout(() => {
+            currentTarget.value = "";
+            setIsFocused(false);
+          }, 500);
         }}
       />
       <button

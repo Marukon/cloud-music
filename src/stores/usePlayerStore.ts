@@ -123,7 +123,12 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
       ]).finally(() => {
         toast.close(toastId);
       });
-      if (pendingPlayback !== request || !url) return;
+      if (pendingPlayback !== request || !url) {
+        toast.error({
+          description: "当前歌曲无法播放,请更换其他歌曲",
+        });
+        return;
+      };
       if (lyrics && musicDetailsLyrics) {
         lyrics = musicDetailsLyrics;
       }
@@ -244,7 +249,7 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
     isPlaying: false,
     songs: [],
     quality: isMobileDevice() ? QUALITY.standard : QUALITY.exhigh,
-    volume: 80,
+    volume: 100,
     playingSong: null,
     playingPlaylistKey: PLAY_LIST_KEY.DEFAULT,
     playMode: PLAY_MODE.sequence,
@@ -300,7 +305,11 @@ const createPlayerState: StateCreator<PlayerState> = (set, get) => {
       })),
     clearSongs: () => set({ songs: [] }),
     setPlayMode: (playMode) => set({ playMode }),
-    setVolume: (volume) => set({ volume }),
+
+    setVolume: (volume) => {
+      amplitudeAdapter.setVolume(volume / 100);
+      set({ volume });
+    },
     setQuality: (quality) => set({ quality }),
     togglePlayback: () => togglePlayback(),
     async playSong(song, { playlistKey = PLAY_LIST_KEY.DEFAULT } = {}) {
