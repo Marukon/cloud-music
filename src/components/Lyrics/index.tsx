@@ -1,34 +1,60 @@
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "@/stores/usePlayerStore";
-import { LyricsController } from "@/utils/LyricsController";
+import { LyricsController } from "@/utils/Lyrica/LyricsController";
 import { amplitudeAdapter } from "@/utils/AmplitudeAdapter";
 import "./style.css";
 
 export function Lyrics() {
   const playingSong = usePlayerStore((state) => state.playingSong);
+  const isPlaying = usePlayerStore((state) => state.isPlaying);
   const { lyrics, id } = playingSong ?? {};
   const containerRef = useRef<HTMLDivElement>(null);
+  const controllerRef = useRef<LyricsController | null>(null);
 
   useEffect(() => {
-    const lyrics = playingSong?.lyrics;
+    const lrc = playingSong?.lyrics;
     const container = containerRef.current;
 
-    if (!lyrics || !container) {
+    if (!lrc || !container) {
       container?.replaceChildren();
+      controllerRef.current = null;
       return;
     }
-
+    window.scrollTo({
+      top: 0,
+      behavior: "instant",
+    });
     const controller = new LyricsController({
       audio: amplitudeAdapter.getAudio(),
       container,
     });
+    controller.setLyrics(lrc);
+    controllerRef.current = controller;
 
-    controller.setLyrics(lyrics);
+    // 切歌时若已在播放，立刻跟上
+    if (isPlaying) {
+      controller.play();
+    }
 
     return () => {
       controller.destroy();
+      if (controllerRef.current === controller) {
+        controllerRef.current = null;
+      }
     };
+    // isPlaying 不放进 deps，避免每次播放/暂停都重建实例
   }, [id, lyrics]);
+
+  useEffect(() => {
+    const controller = controllerRef.current;
+    if (!controller) return;
+
+    if (isPlaying) {
+      controller.play();
+    } else {
+      controller.pause();
+    }
+  }, [isPlaying]);
 
   if (!lyrics || !id) {
     return (

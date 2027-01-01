@@ -16,6 +16,8 @@ declare module "amplitudejs" {
 
   export type TimeCallback = () => void;
 
+
+
   export interface TimeCallbacks {
     [seconds: number]: TimeCallback;
   }
@@ -56,6 +58,8 @@ declare module "amplitudejs" {
 
     // 歌曲时长
     duration?: number;
+
+    media_resource: string;
 
     /** 允许自定义歌曲元数据 */
     // [key: string]: unknown;

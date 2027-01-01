@@ -10,7 +10,7 @@
   width: 2px;
   height: 4px;
   border-radius: 2px;
-  background: #03dd6c;
+  background: var(--app-theme-color);
   animation: playing 0.5s ease-in-out infinite alternate;
 }
 
@@ -28,9 +28,9 @@
 
 @keyframes playing {
   from {
-    height: 3px;
+    transform: scaleY(1.2);
   }
   to {
-    height: 8px;
+    transform: scaleY(1.8);
   }
 }

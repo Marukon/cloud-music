@@ -51,6 +51,48 @@ export const kugouSingerData = {
             "https://imgessl.kugou.com/uploadpic/softhead/{size}/20240325/20240325193603971389.jpg",
           singername: "许嵩",
         },
+        {
+          singerid: 1485,
+          imgurl:
+            "https://imgessl.kugou.com/uploadpic/softhead/{size}/20260314/20260314100222294915.jpg",
+          singername: "汪苏泷",
+        },
+        {
+          singerid: 8965,
+          imgurl:
+            "https://imgessl.kugou.com/uploadpic/softhead/{size}/20241230/20241230170002332115.jpg",
+          singername: "五月天",
+        },
+        {
+          singerid: 93475,
+          imgurl:
+            "https://imgessl.kugou.com/uploadpic/softhead/{size}/20240410/20240410145303317821.jpg",
+          singername: "李荣浩",
+        },
+        {
+          singerid: 6538,
+          imgurl:
+            "https://imgessl.kugou.com/uploadpic/softhead/{size}/20251020/20251020183311224246.jpg",
+          singername: "杨丞琳",
+        },
+        {
+          singerid: 6808,
+          imgurl:
+            "https://imgessl.kugou.com/uploadpic/softhead/{size}/20261021/20261021125052917032.jpg",
+          singername: "张靓颖",
+        },
+        {
+          singerid: 3539,
+          imgurl:
+            "https://imgessl.kugou.com/uploadpic/softhead/{size}/20240129/20240129161811324225.jpg",
+          singername: "张杰",
+        },
+        {
+          singerid: 3525,
+          imgurl:
+            "https://imgessl.kugou.com/uploadpic/softhead/{size}/20250722/20250722192821542660.jpg",
+          singername: "张信哲",
+        },
       ],
       title: "热门",
     },
@@ -6229,11 +6271,11 @@ export const kugouSingerData = {
       },
       {
         key: 1,
-        value: "男",
+        value: "男歌手",
       },
       {
         key: 2,
-        value: "女",
+        value: "女歌手",
       },
     ],
   },

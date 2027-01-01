@@ -1,46 +1,26 @@
-import { getPlaylist } from "@/apis/music";
-import { gequbao_wangyiyun } from "@/mock/gequbao";
-import { useQuery } from "@tanstack/react-query";
-import type { Song } from "amplitudejs";
+import { wangyiyun_category } from "@/mock/wangyiyun";
 
 type CategoryWangyiyunProps = {
-  onSearchComplete: (list: Song[]) => void;
-  onSearchStart: () => void;
+  onSelectCategory: (item: CategoryItem) => void;
 };
 
-
-const initialId = gequbao_wangyiyun[0]?.id;
+export type CategoryItem = {
+  id: number;
+  name: string;
+};
 
 export function CategoryWangyiyun(props: CategoryWangyiyunProps) {
-  const { onSearchComplete, onSearchStart } = props;
+  const { onSelectCategory } = props;
 
-  useQuery({
-    queryKey: ["gequbao_wangyiyun_init_data"],
-    queryFn: async () => {
-      onSearchStart?.();
-      const { data } = await getPlaylist({ id: initialId as number });
-      const { tracks = [] } = data ?? {};
-      onSearchComplete?.(tracks as Song[]);
-      return data;
-    },
-    enabled: !!initialId,
-    staleTime: 0,
-    gcTime: 0,
-    refetchOnMount: "always",
-  });
-
-  const handleSearch = async (item: { id: number; name: string }) => {
-    const { id } = item;
-    onSearchStart?.();
-    const { data } = await getPlaylist({ id });
-    const { tracks = [] } = data ?? {};
-    onSearchComplete?.(tracks as Song[]);
+  const handleSearch = async (item: CategoryItem) => {
+    onSelectCategory?.(item);
   };
+
   return (
     <div className="flex gap-2 flex-wrap">
       <span className="flex shrink-0 py-0.5">网易云榜: </span>
-      <div className="flex-1 gap-1 flex flex-wrap">
-        {gequbao_wangyiyun.map((item) => {
+      <div className="flex-1 gap-2 flex flex-wrap">
+        {wangyiyun_category.map((item) => {
           const { id, name } = item;
           return (
             <button

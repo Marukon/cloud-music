@@ -1,5 +1,5 @@
-import Lyrica from "lyrica";
-
+import Lyrica from "@/utils/Lyrica";
+// https://github.com/mahan-ameri/lyrica.js/
 export interface LyricsControllerOptions {
   audio: HTMLAudioElement;
   container: HTMLElement;
@@ -35,25 +35,20 @@ export class LyricsController {
         positionOffset: 0,
       },
     });
-
-    // 根据当前音频状态启动
-    if (!this.audio.paused) {
-      this.instance.start();
-    }
   }
 
   play() {
-    this.instance?.start();
+    this.instance?.start?.();
   }
 
   pause() {
-    this.instance?.pause();
+    this.instance?.pause?.();
   }
 
   clear() {
-    this.instance?.pause();
+    this.instance?.destroy();
     this.instance = null;
-    this.container.replaceChildren();
+    this.container?.replaceChildren?.();
   }
 
   destroy() {

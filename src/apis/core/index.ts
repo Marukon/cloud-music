@@ -1,6 +1,5 @@
 import { toast } from "@/utils/toast";
 
-const API_BASE_URL = "https://puduoduo.top";
 
 type ApiMethod = "GET" | "POST";
 type ResponseType = "json" | "text";
@@ -8,13 +7,13 @@ type BodyType = "json" | "form";
 
 interface ApiRequest {
   path: string;
+  baseUrl: string;
   method?: ApiMethod;
   params?: Record<string, string | number | boolean>;
   data?: Record<string, unknown>;
   bodyType?: BodyType;
   responseType?: ResponseType;
 }
-
 
 export type ApiResponse<T = unknown> = {
   code: number;
@@ -23,10 +22,15 @@ export type ApiResponse<T = unknown> = {
 };
 
 // 仅允许请求指定 API 域名
-function buildUrl(path: string, params?: ApiRequest["params"]): string {
-  const url = new URL(path, API_BASE_URL);
+export function buildUrl(data: {
+  path: string;
+  params?: ApiRequest["params"];
+  baseUrl: string;
+}): string {
+  const { path, params, baseUrl } = data;
+  const url = new URL(path, baseUrl);
 
-  if (url.origin !== API_BASE_URL) {
+  if (!baseUrl) {
     throw new Error("Invalid API URL");
   }
 
@@ -47,9 +51,9 @@ export async function requestApi<T = unknown>(config: ApiRequest): Promise<T> {
     data,
     bodyType = "json",
     responseType = "json",
+    baseUrl,
   } = config;
-
-  const url = buildUrl(path, params);
+  const url = buildUrl({ path, params, baseUrl: baseUrl });
 
   const headers: Record<string, string> = {};
 
@@ -119,50 +123,49 @@ async function sendRequest<T>(payload: ApiRequest): Promise<ApiResponse<T>> {
     // 相同错误在自动重试时更新原提示，避免重复叠放。
     toast.error({
       id: `api-error:${description}`,
-      title: "请求失败",
-      description,
+      description: `请求失败,${description}`,
     });
     throw error;
   }
 }
 
 // GET JSON
-export function get<T = unknown>(
+export function getJson<T = unknown>(
   path: string,
-  params?: ApiRequest["params"],
+  options: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
     method: "GET",
-    params,
     responseType: "json",
+    ...options,
   });
 }
 
 // POST JSON
-export function post<T = unknown>(
+export function postJson<T = unknown>(
   path: string,
-  data?: Record<string, unknown>,
+  options: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
     method: "POST",
-    data,
     bodyType: "json",
     responseType: "json",
+    ...options,
   });
 }
 
 // POST Form
 export function postForm<T = unknown>(
   path: string,
-  data?: Record<string, unknown>,
+  options: Omit<ApiRequest, "path">,
 ): Promise<ApiResponse<T>> {
   return sendRequest<T>({
     path,
     method: "POST",
-    data,
     bodyType: "form",
     responseType: "json",
+    ...options
   });
 }

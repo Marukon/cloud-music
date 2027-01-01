@@ -1,3 +1,4 @@
+import type { MediaResource } from "@/constant";
 
 export type MusicItem = {
   id: number;
@@ -8,25 +9,27 @@ export type MusicItem = {
   duration?: number;
 };
 
-export type SearchMusicRequest = { word: string; limit: number };
+export type SearchMusicRequest = { word: string; resource_scope?: MediaResource[]; };
 
 export type SearchMusicResponse<T = MusicItem> = {
   songs: T[];
-  total: number;
+  total?: number;
 };
 
 export type GetMusicUrlRequest = {
   id: number;
   quality: string;
+  media_resource: string;
 };
 
 export type GetMusicUrlResponse = {
   url: string;
-  br: number;
-  level: string;
-  size: number;
-  md5: string;
+  br?: number;
+  level?: string;
+  size?: number;
+  md5?: string;
   id: number;
+  lyrics?: string;
 };
 
 export type GetPlaylistRequest = {
@@ -34,12 +37,7 @@ export type GetPlaylistRequest = {
 };
 
 export type GetPlaylistResponse<T = MusicItem> = {
-  id: number;
-  name: string;
-  coverImgUrl: string;
-  creator: string;
-  trackCount: number;
-  tracks: T[];
+  list: T[];
 };
 
 

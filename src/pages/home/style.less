@@ -1,64 +1,5 @@
-html,
-body,
-#root {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
 
-#root {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
 
-body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  background: #0c0c0c;
-  color: #A99AA1;
-  overflow-x: hidden;
-  font-size: 14px;
-}
-
-/* 背景动画 */
-.bg-animation {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite;
-  z-index: -2;
-}
-
-.bg-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(20px);
-  z-index: -1;
-}
-
-@keyframes gradientBG {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
 
 /* 顶部导航 */
 .navbar {
@@ -81,7 +22,7 @@ body {
   align-items: center;
   font-size: 18px;
   font-weight: bold;
-  color: #03dd6c;
+  color: var(--app-theme-color);
 }
 
 .search-container {
@@ -96,7 +37,7 @@ body {
 
 
 .search-container:focus-within {
-  border: 1px solid rgb(3 221 108 / 75%);
+  border: 1px solid var(--app-theme-color);
 }
 
 
@@ -128,12 +69,15 @@ body {
   width: 1200px;
   border-radius: 12px;
   padding: 12px;
-  height: calc(100% - 60px);
-  height: 860px;
+  height: 90%;
+  max-height: 860px;
+  --footer-tab-height: 52px;
+  --footer-tab-bottom: calc(env(safe-area-inset-bottom) + 12px);
+  --padding-bottom-tab: calc(var(--footer-tab-bottom) + var(--footer-tab-height));
 }
 
 .content-section,
-.playlist-section {
+.musiclist-section {
   width: 330px;
   user-select: none;
   flex: 0 0 330px;
@@ -145,7 +89,7 @@ body {
 
 /* 搜索结果区域 */
 .content-section,
-.playlist-section,
+.musiclist-section,
 .player-section {
   display: flex;
   flex-direction: column;
@@ -182,7 +126,7 @@ body {
 
 .playlist-btn {
   padding: 12px 20px;
-  background: #03dd6c;
+  background: var(--app-theme-color);
   border: none;
   border-radius: 8px;
   color: #A99AA1;
@@ -211,7 +155,7 @@ body {
 .current-cover-container {
   position: relative;
   display: inline-block;
-  margin-bottom: 16px;
+  padding-top: 10px;
 }
 
 .current-cover {
@@ -219,9 +163,9 @@ body {
   height: 120px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
   transition: all 0.3s ease;
-  border: 6px solid rgba(255, 255, 255, 0.1);
+  border: 5px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.1);
   position: relative;
 }
@@ -289,13 +233,13 @@ body {
 
 /* 已完成进度 */
 .custom-progress::-webkit-progress-value {
-  background: #03dd6c;
+  background: var(--app-theme-color);
   border-radius: 10px;
 }
 
 /* Firefox 背景 */
 .custom-progress::-moz-progress-bar {
-  background: #03dd6c;
+  background: var(--app-theme-color);
   border-radius: 10px;
 }
 
@@ -319,19 +263,16 @@ body {
 
 .control-btn:hover {
   background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.1);
 }
 
 .control-btn.small {
-  width: 40px;
-  height: 40px;
-  font-size: 18px;
+  width: 36px;
+  height: 36px;
 }
 
 .play-btn {
-  width: 60px;
-  height: 60px;
-  font-size: 28px;
+  width: 44px;
+  height: 44px;
 }
 
 .time-info {
@@ -390,6 +331,7 @@ body {
 .animate-record-spin {
   animation: record-spin 10s linear infinite;
   animation-play-state: running;
+  will-change: transform;
 }
 
 .animate-record-spin.paused {
@@ -406,7 +348,7 @@ body {
   border-radius: 4px;
   padding: 0 10px;
   transform: translateX(-50%);
-  top: -64px;
+  top: -54px;
 }
 
 .volume-container:hover .volume-slider-container {
@@ -415,7 +357,7 @@ body {
 
 
 .volume-slider {
-  height: 60px;
+  height: 50px;
   width: 4px;
   appearance: none;
   -webkit-appearance: none;
@@ -427,7 +369,7 @@ body {
   width: 4px;
   border-radius: 999px;
   background: linear-gradient(to top,
-      #03dd6c var(--progress),
+      var(--app-theme-color) var(--progress),
       #525252 var(--progress));
 }
 
@@ -438,11 +380,14 @@ body {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #03dd6c;
+  background: var(--app-theme-color);
   cursor: pointer;
   margin-left: -4px;
 }
 
+.foot-tabs {
+  display: none;
+}
 
 @media screen and (max-width: 1200px) {
   .main-container {
@@ -450,22 +395,71 @@ body {
     height: 100%;
     overflow-y: auto;
     border-radius: 0;
-  }
-  .content-container{
-    height: calc(100% - 50px);
-    overflow-x: auto;
-    gap: 8px
+    gap: 12px;
   }
 
-  .content-section, .playlist-section, .player-section{
-     background-color: rgba(255, 255, 255, 0.08);
-     padding: 12px;
-     border-radius: 8px;
+  .content-container {
+    // height: calc(100% - 100px);
+    overflow-x: hidden;
+    gap: 0px;
+    height: 100%;
   }
-  
-  html,
-  body,
-  #root {
-    overflow: auto;
+  .content-section{
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .content-section,
+  .musiclist-section,
+  .player-section {
+    // background-color: rgba(255, 255, 255, 0.08);
+    // padding: 12px;
+    // border-radius: 8px;
+    width: 100%;
+    flex: none;
+    display: none;
+    min-width: auto;
+  }
+
+  .padding-bottom-tab {
+    padding-bottom: calc(var(--footer-tab-bottom) + var(--footer-tab-height));
+  }
+
+  .play-list-tags {
+    font-size: 12px;
+    width: 100px;
+
+    div {
+      white-space: nowrap;
+    }
+  }
+
+  .foot-tabs {
+    display: block;
+    box-shadow: 0 0 20px -4px #00000080;
+    
+  }
+
+  .player-list-container {
+    font-size: 12px;
+  }
+
+  // .music-list-title{
+  //   display: none;
+  // }
+  .search-input,
+  .search-btn {
+    padding: 6px 10px;
+  }
+
+  .search-container {
+    font-size: 12px;
+    max-width: 300px;
+  }
+
+  .volume-container {
+    display: none;
+  }
+  .singer-list-wrap{
+    column-gap: 8px;
   }
 }

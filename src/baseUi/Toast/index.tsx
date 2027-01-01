@@ -1,14 +1,27 @@
 import { Toast } from "@base-ui/react/toast";
-import { CheckCircle2, XCircle, Info, AlertTriangle, X } from "lucide-react";
+import {
+  CheckCircle2,
+  XCircle,
+  Info,
+  AlertTriangle,
+  X,
+  LoaderCircle,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { toastManager } from "@/utils/toast";
-import "./style.css";
+import { cn } from "@/utils/cn";
+import "./style.less";
+
 
 const icons = {
   success: CheckCircle2,
   error: XCircle,
   info: Info,
   warning: AlertTriangle,
+  loading: (props: any) => {
+    const { className, ...rest } = props;
+    return <LoaderCircle className={cn("animate-spin", className)} {...rest} />;
+  },
 };
 
 export type ToastType = keyof typeof icons;

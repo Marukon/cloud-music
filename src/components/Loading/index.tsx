@@ -1,7 +1,9 @@
+import { cn } from "@/utils/cn";
 import "./style.css";
-export function Loading() {
+export function Loading(props: { className?: string }) {
+  const { className } = props;
   return (
-    <div className="loader">
+    <div className={cn("loader", className)}>
       <span></span>
       <span></span>
       <span></span>

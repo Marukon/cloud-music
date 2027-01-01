@@ -1,11 +1,11 @@
 import { Home } from "@/pages/home";
+import { PwaInstall } from "@/components/PwaInstall";
 
 function App() {
   return (
     <>
-      <div className="bg-animation"></div>
-      <div className="bg-overlay"></div>
       <Home />
+      <PwaInstall />
     </>
   );
 }

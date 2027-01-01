@@ -69,7 +69,15 @@ export const PLAY_LIST_ITEMS = [
   },
   {
     key: PLAY_LIST_KEY.FAVORITE,
-    label: "收藏的音乐",
+    label: "收藏列表",
   },
   
 ];
+
+
+export const MEDIAR_ESOURCE = {
+  PUDUODUO: "puduoduo",
+  QQMP3: "qqmp3",
+} as const;
+
+export type MediaResource = (typeof MEDIAR_ESOURCE)[keyof typeof MEDIAR_ESOURCE];
